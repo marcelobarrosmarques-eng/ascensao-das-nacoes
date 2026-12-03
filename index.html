@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Ascensão das Nações</title>
+<style>
+/* VOICE: atlas econômico sóbrio, de mesa de infografia de jornal — formal, preciso.
+   IDEA: um atlas encadernado: mapa-múndi na capa, ranking como índice, um capítulo por país.
+   PICTURE: mapa-múndi coroplético do PIB + linhas das 10 maiores economias desenhando-se ao longo do tempo.
+   COLOUR and TYPE: marinho #14274E dominante, ouro #C9A227 como acento, papel branco; Cambria nos títulos, Calibri no texto.
+   LAYOUT: cabeçalho marinho de borda a borda; capa com mapa largo; seções em faixas de até 1240px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0d1526);--card:light-dark(#fff,#14203a);--ink:light-dark(#121a2b,#e8ecf4);--mut:light-dark(#5a6378,#9aa6bd);--line:light-dark(#e3e1da,#26334f);--navy:#14274E;--gold:#C9A227;--gold2:light-dark(#9a7a12,#e0bf4f);--up:light-dark(#1d7a4a,#5cc68f);--dn:light-dark(#b23a2e,#ef7d70);--nul:light-dark(#e9e7e1,#1d2944)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cambria,"Source Serif 4",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:20px}
+a{color:inherit}p{max-width:72ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--gold)}.btn[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.flag{width:26px;height:19.5px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);vertical-align:-4px;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+.brand{font-family:Cambria,Georgia,serif;font-size:19px;text-decoration:none;color:#fff;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand svg{flex:none}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#dfe5f2;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15.5px}
+nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
+@media(max-width:600px){header{position:static}nav a{padding:8px 9px;font-size:14.5px}}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#inicio"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#C9A227" stroke-width="1.6"/><path d="M5 18 L10 12 L14 15 L21 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A Ascensão das Nações</a>
+<nav aria-label="Seções"><a href="#inicio" data-r="inicio">Início</a><a href="#ranking" data-r="ranking">Ranking de Economias</a><a href="#analises" data-r="analises">Análises Detalhadas</a><a href="#sobre" data-r="sobre">Sobre os Dados</a></nav>
+</div></header>
+
+<main id="app">
+
+<style>
+.hero{background:linear-gradient(180deg,var(--navy) 0,var(--navy) 62%,transparent 62%);color:#fff;padding-bottom:0}
+.hero h1{max-width:20ch}.htop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}@media(max-width:860px){.htop{grid-template-columns:minmax(0,1fr)}}.hero .kpis{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .kpi .v{color:#fff}.hero .kpi .l{color:#c4cde0}.hero .lede{color:#dbe2f0;font-size:18px;max-width:68ch}
+.mapcard{background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 18px 50px -20px rgba(10,20,45,.45);padding:16px;margin-top:22px}
+#map{min-height:clamp(260px,46vw,520px)}
+.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);padding:6px 4px 0}
+.legend i{display:inline-block;width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,#dfe6f2,#9db0d2,#4a659b,#14274E)}
+.tip{position:fixed;pointer-events:none;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);max-width:280px;display:none;line-height:1.45}
+.tip b{font-family:Cambria,Georgia,serif;font-size:16px}
+.tip .r{display:flex;justify-content:space-between;gap:14px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:26px 0 8px}
+.kpi{border-top:3px solid var(--gold);padding-top:10px}.kpi .v{font-family:Cambria,Georgia,serif;font-size:clamp(26px,3vw,34px);line-height:1.1;white-space:nowrap}.kpi .l{color:var(--mut);font-size:14.5px}
+.chartbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px}
+.chartbar .sp{flex:1}
+.navcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.navcards a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.navcards a:hover{border-color:var(--gold)}.navcards b{font-family:Cambria,Georgia,serif;font-size:20px;display:block;margin-bottom:4px}
+</style>
+<section id="v-inicio" class="view">
+<div class="band hero"><div class="wrap">
+<div class="htop"><div><h1>A Ascensão das Nações: uma análise visual do crescimento econômico global desde 1950</h1>
+<p class="lede">O PIB é a medida mais abrangente do tamanho de uma economia, e sua trajetória conta a história de industrializações, crises, reformas e reviravoltas. Esta plataforma acompanha as 50 maiores economias do mundo: o PIB nominal em dólares correntes de 1960 a 2025, o crescimento real até o 3º trimestre de 2026 e, para recuar até 1950, o PIB real per capita do Maddison Project. Passe o mouse sobre o mapa, compare trajetórias e leia o que está por trás dos números.</p></div><div class="kpis" id="homeKpis"></div></div>
+<div class="mapcard">
+<div class="fig" id="map"><svg role="img" aria-label="Mapa-múndi das 50 maiores economias, colorido pelo PIB nominal"></svg></div>
+<div class="legend"><span>PIB nominal mais recente:</span><span>menor</span><i></i><span>maior</span><span>· cinza: fora das 50 maiores · clique para abrir o perfil</span></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Sessenta e cinco anos das dez maiores economias</h2>
+<p class="mut">PIB nominal em US$ correntes, bilhões. As linhas se desenham ano a ano; passe o mouse para ler os valores de cada ano.</p>
+<div class="chartbar"><button class="btn" id="replay">▶ Reproduzir animação</button><span class="sp"></span><button class="btn" data-sc="lin" aria-pressed="true">Escala linear</button><button class="btn" data-sc="log" aria-pressed="false">Escala logarítmica</button></div>
+<div class="fig" id="top10" style="min-height:440px"><svg role="img" aria-label="Evolução do PIB nominal das dez maiores economias"></svg></div>
+<div class="share" data-share="inicio"></div>
+</div></div>
+<style>
+.q3band{background:light-dark(#f3efe2,#111c33)}
+.q3grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 36px;margin-top:18px}
+@media(max-width:800px){.q3grid{grid-template-columns:minmax(0,1fr)}}
+.qb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.4em;align-items:center;gap:8px;min-height:30px;text-decoration:none;font-size:14.5px;border-radius:6px;padding:1px 4px}
+.qb:hover{background:var(--card)}
+.qb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qb .tr{position:relative;height:14px}
+.qb .tr i{position:absolute;top:0;height:100%;border-radius:2px}
+.qb .tr b{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mut)}
+.qb .vl{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qb sup{font-size:10.5px;color:var(--mut)}
+.big{font-family:Cambria,Georgia,serif;font-size:40px;line-height:1;margin:.1em 0 .25em}
+.q3p{border-top:3px solid var(--gold)}
+</style>
+<div class="band q3band"><div class="wrap">
+<h2>2026 até o terceiro trimestre: quem acelera e quem freia</h2>
+<p class="mut">Crescimento real do PIB no 3º trimestre de 2026 em relação ao mesmo trimestre de 2025, nas 50 maiores economias, segundo os institutos oficiais de estatística de cada país. A linha vertical marca zero; a média simples do grupo aparece no resumo abaixo.</p>
+<div class="kpis" id="q3kpis"></div>
+<div class="q3grid" id="q3bars"></div>
+<p class="sm mut">Sobrescrito: último trimestre disponível quando o 3º trimestre ainda não foi publicado (2T26 = abr–jun/2026; 1T26 = jan–mar/2026). Argentina: prévia pelo índice mensal de atividade (EMAE). Cazaquistão: acumulado de jan–set. Detalhes e links para as fontes no perfil de cada país.</p>
+<div class="navcards">
+<a href="#ranking"><b>Ranking de Economias</b><span class="mut">As 50 maiores, ordenáveis por PIB, renda per capita e crescimento.</span></a>
+<a href="#analises"><b>Análises Detalhadas</b><span class="mut">Um perfil por país: gráficos comparáveis, ciclos e histórias.</span></a>
+<a href="#sobre"><b>Sobre os Dados</b><span class="mut">Fontes, metodologia e as limitações da série desde 1950.</span></a>
+</div>
+</div></div>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}
+.tbl thead th{background:var(--navy);color:#fff;font-weight:600;font-size:14.5px;position:sticky;top:0}
+.tbl thead button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:30px}
+.tbl thead button:focus-visible{outline:2px solid var(--gold)}
+.tbl tbody tr:hover{background:light-dark(#f6f3ea,#1a2846)}
+.tbl td a{text-decoration:none;font-weight:600;display:inline-flex;gap:10px;align-items:center}
+.tbl td a:hover{color:var(--gold2)}
+.pos{color:var(--up)}.neg{color:var(--dn)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+input[type=search],select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=search]{width:min(320px,100%)}
+</style>
+<section id="v-ranking" class="view" hidden>
+<div class="band"><div class="wrap">
+<h2>Ranking das 50 maiores economias</h2>
+<p class="mut">Classificação pelo PIB nominal de 2025, em US$ correntes (Emirados Árabes Unidos: 2024, último dado publicado). Clique nos títulos das colunas para ordenar e no nome do país para abrir o perfil.</p>
+<div class="tools"><input type="search" id="q" placeholder="Filtrar país…" aria-label="Filtrar país"><span class="mut sm" id="qn"></span></div>
+<div class="scroll"><table class="tbl" id="rank"><thead><tr>
+<th><button data-k="r">Posição</button></th><th><button data-k="n">País</button></th><th><button data-k="g">PIB nominal (US$ bi)</button></th><th><button data-k="pc">PIB per capita (US$)</button></th><th><button data-k="gr">Variação anual do PIB em US$</button></th><th><button data-k="sh">% do PIB mundial</button></th><th><button data-k="q">PIB real 2026, a/a*</button></th></tr></thead><tbody></tbody></table></div>
+<p class="mut sm">* Crescimento real do PIB no 3º trimestre de 2026 em relação ao 3º trimestre de 2025, segundo os institutos oficiais de cada país; quando o 3º trimestre ainda não saiu, mostra-se o último trimestre publicado, indicado ao lado (2T26 = abr–jun/2026; 1T26 = jan–mar/2026). A variação anual em US$ compara o PIB nominal em dólares do último ano com o do ano anterior; ela incorpora crescimento real, inflação doméstica e oscilações cambiais. O crescimento real de longo prazo de cada país aparece nos perfis individuais.</p>
+<div class="share" data-share="ranking"></div>
+</div></div>
+</section>
+
+<style>
+.grid50{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:18px}
+.grid50 a{display:flex;gap:12px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:56px}
+.grid50 a:hover{border-color:var(--gold)}.grid50 .k{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+</style>
+<section id="v-analises" class="view" hidden>
+<div class="band"><div class="wrap">
+<h2>Análises detalhadas</h2>
+<p class="mut">Escolha uma economia para abrir seu perfil: trajetória do PIB nominal e per capita, comparação com outros países, dinâmica de crescimento real por década e as histórias por trás dos números.</p>
+<div class="tools"><input type="search" id="q2" placeholder="Buscar país…" aria-label="Buscar país"></div>
+<div class="grid50" id="grid50"></div>
+</div></div>
+</section>
+
+<style>
+.ctop{background:var(--navy);color:#fff}
+.ctop h1{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.ctop h1 img{width:64px;height:48px;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.ctop .kpis .l{color:#c4cde0}.ctop .kpi .v{color:#fff}
+.crumb{color:#c4cde0;font-size:14.5px;margin-bottom:10px}.crumb a{color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px);margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 6px 4px 12px;font-size:14px;border:1px solid var(--line);background:var(--bg)}
+.chip i{width:12px;height:3px;border-radius:2px;display:inline-block}
+.chip button{all:unset;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.chip button:hover{background:var(--nul)}
+.dec{width:100%;border-collapse:collapse;font-size:15px}
+.dec th,.dec td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.dec th:first-child,.dec td:first-child{text-align:left}
+.dec thead th{font-weight:600;color:var(--mut);font-size:13.5px}
+.bar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;margin-left:6px}
+.per{list-style:none;padding:0;margin:0}.per li{padding:10px 0 10px 14px;border-left:3px solid var(--line);margin-bottom:6px}
+.per.a li{border-color:var(--up)}.per.r li{border-color:var(--dn)}.per.t li{border-color:var(--gold)}
+.per b{display:block;font-family:Cambria,Georgia,serif;font-size:16.5px}
+.story{background:light-dark(#f7f1dc,#1f2a44);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.story b{font-family:Cambria,Georgia,serif;font-size:18px;display:block;margin-bottom:4px}
+.auto{background:light-dark(#eef1f7,#18233d);border-radius:12px;padding:14px 16px;margin:12px 0}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+</style>
+<section id="v-pais" class="view" hidden></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.about h3{margin-top:22px}.about ul{padding-left:20px}.about li{margin-bottom:6px}
+.formula{font-family:Cambria,Georgia,serif;font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 14px}
+</style>
+<section id="v-sobre" class="view" hidden>
+<div class="band"><div class="wrap">
+<h2>Sobre os dados</h2>
+<p class="mut">Fontes, conceitos e escolhas metodológicas por trás de cada gráfico.</p>
+<div class="about">
+<div>
+<h3>Fontes</h3>
+<ul>
+<li><b>PIB nominal (US$ correntes), 1960–2025</b>: Banco Mundial, World Development Indicators (indicador NY.GDP.MKTP.CD), conforme a compilação aberta do projeto <a href="https://github.com/datasets/gdp">datasets/gdp</a>.</li>
+<li><b>População, 1960–2025</b>: Banco Mundial (SP.POP.TOTL), via <a href="https://github.com/datasets/population">datasets/population</a>.</li>
+<li><b>PIB real per capita, 1950–2018</b>: <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/">Maddison Project Database 2020</a> (Bolt e van Zanden), em dólares internacionais de 2011 a paridade do poder de compra, na versão redistribuída pelo Our World in Data.</li>
+<li><b>Crescimento real em 2026 (até o 3º trimestre)</b>: comunicados dos institutos oficiais de estatística e bancos centrais de cada país (IBGE, BEA/OCDE, NBS, Destatis, Cabinet Office, INSEE, Rosstat, Statistics Canada, INEGI, ABS e outros), coletados em 3 de dezembro de 2026. O link para a fonte de cada número está no perfil do país.</li>
+<li><b>Mapa</b>: Natural Earth 1:110m, via pacote world-atlas. <b>Bandeiras</b>: pacote flag-icons.</li>
+</ul>
+<h3>Por que 1960 para o PIB nominal?</h3>
+<p>Não existe série harmonizada de PIB nominal em dólares para todos os 50 países desde 1950: as contas nacionais de muitas economias só passaram a seguir padrões comparáveis nos anos 1960, e o Banco Mundial inicia sua série em 1960. Para não abrir mão da década de 1950, os perfis trazem também o PIB real per capita do Maddison Project, que cobre 1950–2018 e permite medir o crescimento real por década, inclusive nos anos do pós-guerra.</p>
+<h3>Lacunas e observações</h3>
+<ul>
+<li>2026: não há série comparável de PIB nominal em dólares por trimestre para as 50 economias, por isso os dados de 2026 aparecem como crescimento real sobre o mesmo trimestre do ano anterior, sem somar ao gráfico anual em dólares. Os valores são preliminares e sujeitos a revisão. Emirados Árabes, Irã, Bangladesh e Paquistão ainda não publicaram o 3º trimestre e aparecem com o último trimestre disponível; Áustria ainda não divulgou a variação anual do 3º trimestre; a Argentina aparece pela prévia mensal (EMAE) até a divulgação do PIB em 16/12; o Cazaquistão divulga apenas o acumulado de janeiro a setembro.</li>
+<li>Séries que começam mais tarde: Rússia (1988), Vietnã (1985), Romênia (1987), Polônia, Tchéquia e Cazaquistão (1990), Indonésia (1967), Emirados Árabes Unidos (1970). Antes disso, esses territórios integravam outros Estados ou não publicavam contas comparáveis.</li>
+<li>Alemanha: o Banco Mundial apresenta a série para o território da Alemanha unificada; os valores anteriores a 1991 são estimativas da própria fonte.</li>
+<li>Taiwan não integra as bases do Banco Mundial e, por isso, não aparece no ranking, embora seu PIB o colocasse entre as 25 maiores economias.</li>
+<li>Os Emirados Árabes Unidos ainda não têm o PIB de 2025 publicado; sua posição usa o dado de 2024.</li>
+<li>Os valores em dólares correntes oscilam com o câmbio: desvalorizações fortes (Turquia, Argentina, Egito, Nigéria, Irã, Japão) reduzem o PIB medido em dólares mesmo quando a produção real cresce.</li>
+<li>Revisões de base das contas nacionais (por exemplo, Nigéria em 2014) podem provocar saltos de nível.</li>
+</ul>
+</div>
+<div>
+<h3>O que é o PIB nominal</h3>
+<p>O Produto Interno Bruto é o valor de mercado de todos os bens e serviços finais produzidos em um país em um ano. No conceito nominal, os valores são medidos aos preços correntes de cada ano, sem descontar a inflação, e convertidos para dólares pela taxa de câmbio média anual. É a medida adequada para comparar o peso de cada economia no mundo em determinado momento.</p>
+<div class="formula">PIB = C + I + G + (X − M)</div>
+<p class="sm mut">Consumo das famílias, investimento, gastos do governo e exportações líquidas: a ótica da demanda.</p>
+<h3>O que é o PIB per capita</h3>
+<p>É o PIB dividido pela população residente. Aproxima a renda média por habitante e é o indicador mais usado para comparar padrões de vida, embora não capte distribuição de renda, trabalho não remunerado ou diferenças de custo de vida.</p>
+<div class="formula">PIB per capita = PIB ÷ população</div>
+<h3>Nominal, real e PPC</h3>
+<p>O PIB real desconta a inflação e mede a variação do volume produzido; é a base das taxas de crescimento econômico. A paridade do poder de compra (PPC) ajusta as diferenças de preços entre países. Neste site, o ranking e os gráficos em dólares usam valores nominais; as análises de crescimento por década usam o PIB real em PPC do Maddison Project.</p>
+<h3>Como os indicadores derivados foram calculados</h3>
+<ul>
+<li><b>Crescimento real por década</b>: taxa média anual composta do PIB real (PIB per capita Maddison × população) entre o primeiro e o último ano de cada década.</li>
+<li><b>Média das 50 economias</b>: média simples das taxas dos países com dados no período, para que cada país pese igualmente.</li>
+<li><b>Participação no PIB mundial</b>: PIB nominal do país dividido pelo PIB mundial do Banco Mundial no mesmo ano.</li>
+</ul>
+</div>
+</div>
+</div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--navy);color:#c4cde0;font-size:14.5px;border-top:3px solid var(--gold)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.share span{color:var(--mut);font-size:14px;margin-right:4px}
+.share a,.share button{font:inherit;font-size:14px;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:var(--gold)}
+</style>
+<footer class="band"><div class="wrap">
+<div><b style="color:#fff;font-family:Cambria,Georgia,serif;font-size:17px">A Ascensão das Nações</b><br>PIB nominal e per capita das 50 maiores economias globais.</div>
+<div>Dados: Banco Mundial (WDI, 1960–2025) · Maddison Project Database 2020 (1950–2018) · institutos nacionais de estatística (2026, até o 3º trimestre).<br>Valores em US$ correntes, salvo indicação.</div>
+</div></footer>
+<div class="tip" id="tip" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const SITE=location.href.split('#')[0];
+const PAL=['#14274E','#C9A227','#2f7d6d','#b5523b','#6a5aa8','#3f8fc9','#8a6d1f','#c0567f','#4f6b2a','#7d8597'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>v==null||isNaN(v)?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const bi=v=>v==null?'—':v>=1000?'US$ '+nf(v/1000,2)+' tri':'US$ '+nf(v,v<10?1:0)+' bi';
+const usd=v=>v==null?'—':'US$ '+nf(v);
+const pct=(v,d=1)=>v==null||!isFinite(v)?'—':(v>0?'+':'')+nf(v,d)+'%';
+const tip=$('#tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+hh>innerHeight-8)y=e.clientY-hh-16;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
+const hideTip=()=>tip.style.display='none';
+
+let D,N,W,Q,C={},ORDER=[],AVG={};
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('narr.json').then(r=>r.json()),fetch('world.json').then(r=>r.json()),fetch('q3.json').then(r=>r.json())]).then(([d,n,w,q])=>{D=d;N=n;W=w;Q=q;prep();route();addEventListener('hashchange',route)}).catch(err=>{$('#app').insertAdjacentHTML('afterbegin','<div class="band"><div class="wrap"><p>Não foi possível carregar os dados ('+esc(err.message)+').</p></div></div>')});
+
+function prep(){
+  const Y=D.c[0].g.length;D.years=d3.range(D.y0,D.y0+Y);D.myears=d3.range(D.my0,D.my0+D.c[0].mpc.length);
+  for(const c of D.c){
+    c.pc=c.g.map((v,i)=>v!=null&&c.p[i]?v/c.p[i]*1000:null);
+    c.rg=c.mpc.map((v,i)=>v!=null&&c.mp[i]?v*c.mp[i]:null);
+    let li=c.g.length-1;while(c.g[li]==null)li--;c.li=li;c.ly=D.years[li];c.lg=c.g[li];c.lpc=c.pc[li];
+    c.gr=c.g[li-1]?(c.g[li]/c.g[li-1]-1)*100:null;c.sh=D.world[li]?c.g[li]/D.world[li]*100:null;
+    c.q=Q[c.c]||null;C[c.c]=c;
+  }
+  ORDER=[...D.c].sort((a,b)=>b.lg-a.lg);ORDER.forEach((c,i)=>c.r=i+1);
+  // décadas (crescimento real composto)
+  D.decs=[[1950,1960],[1960,1970],[1970,1980],[1980,1990],[1990,2000],[2000,2010],[2010,2018]];
+  for(const c of D.c){c.dec=D.decs.map(([a,b])=>{const x=c.rg[a-D.my0],y=c.rg[b-D.my0];return x&&y?((y/x)**(1/(b-a))-1)*100:null});
+    const f=c.g.findIndex(v=>v!=null);c.f=f;c.cagr=((c.lg/c.g[f])**(1/(c.li-f))-1)*100;
+    const fm=c.rg.findIndex(v=>v!=null),lm=c.rg.length-1;c.rcagr=((c.rg[lm]/c.rg[fm])**(1/(lm-fm))-1)*100;c.rfy=D.myears[fm];
+    c.rpcg=((c.mpc[lm]/c.mpc[fm])**(1/(lm-fm))-1)*100}
+  AVG.dec=D.decs.map((_,j)=>d3.mean(D.c,c=>c.dec[j]));
+  AVG.pc=D.years.map((_,i)=>d3.mean(D.c,c=>c.pc[i]));
+  AVG.mpc=D.myears.map((_,i)=>d3.mean(D.c,c=>c.mpc[i]));
+  AVG.q3=d3.mean(D.c,c=>c.q?c.q.v:undefined);
+  AVG.cagr6025=d3.mean(D.c.filter(c=>c.f===0),c=>c.cagr);
+  AVG.rcagr=d3.mean(D.c.filter(c=>c.rfy===1950),c=>c.rcagr);
+  AVG.rpcg=d3.mean(D.c.filter(c=>c.rfy===1950),c=>c.rpcg);
+  homeKpis();drawMap();top10();q3Bars();rankTable();grid();
+}
+const qlab=p=>({'3T26':'3T26','2T26':'2T26','1T26':'1T26'}[p]||p);
+const qlong=p=>({'3T26':'3º trimestre de 2026','2T26':'2º trimestre de 2026','1T26':'1º trimestre de 2026'}[p]||p);
+const flag=c=>'<img class="flag" src="flags/'+esc(c.i2)+'.svg" alt="" loading="lazy">';
+
+/* ---------- roteamento ---------- */
+function route(){
+  const h=(location.hash||'#inicio').slice(1);let v=h,code=null;
+  if(h.startsWith('pais-')){code=h.slice(5).toUpperCase();v=C[code]?'pais':'analises'}
+  if(!['inicio','ranking','analises','sobre','pais'].includes(v))v='inicio';
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='pais'&&a.dataset.r==='analises')));
+  if(v==='pais')country(code);
+  if(v!=='pais')document.title='A Ascensão das Nações';hideTip();scrollTo(0,0);
+  shareAll();
+}
+
+/* ---------- compartilhamento ---------- */
+function shareAll(){document.querySelectorAll('.share').forEach(el=>{
+  const k=el.dataset.share,c=C[k];const t=c?c.n+' — Perfil Econômico | A Ascensão das Nações':k==='ranking'?'Ranking das 50 maiores economias do mundo | A Ascensão das Nações':'A Ascensão das Nações: o crescimento econômico global desde 1950';
+  const url=SITE?SITE+'#'+(c?'pais-'+c.c.toLowerCase():k):'';const u=encodeURIComponent(url),tt=encodeURIComponent(t);
+  el.innerHTML='<span>Compartilhar:</span><a href="https://twitter.com/intent/tweet?text='+tt+(url?'&url='+u:'')+'" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+(u||tt)+'" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/?text='+tt+(url?'%20'+u:'')+'" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+(u||tt)+'" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy="'+esc(t+(url?' '+url:''))+'">Copiar link</button>'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar link',1600)}).catch(()=>{b.textContent='Cópia indisponível'})});
+
+/* ---------- início ---------- */
+function homeKpis(){
+  const t50=d3.sum(D.c,c=>c.lg),w=D.world.at(-1),t10=d3.sum(ORDER.slice(0,10),c=>c.lg);
+  const i60=0,t50_60=d3.sum(D.c,c=>c.g[i60]||0);
+  $('#homeKpis').innerHTML=[[bi(t50),'PIB somado das 50 maiores economias em 2025'],[nf(t50/w*100,1)+'%','participação das 50 no PIB mundial'],[nf(t10/t50*100,0)+'%','do PIB das 50 está concentrado nas 10 maiores'],[nf(ORDER[0].lg/ORDER[1].lg,2)+'×','PIB dos EUA em relação ao da China, a 2ª maior']].map(([v,l])=>'<div class="kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>').join('');
+}
+function drawMap(){
+  const box=$('#map'),s=d3.select('#map svg');
+  const feats=topojson.feature(W,W.objects.countries).features;const byId={};D.c.forEach(c=>byId[c.id]=c);
+  const col=d3.scaleSequentialLog([d3.min(D.c,c=>c.lg),d3.max(D.c,c=>c.lg)],d3.piecewise(d3.interpolateRgb,['#dfe6f2','#9db0d2','#4a659b','#14274E']));
+  const extra=[{c:'SGP',ll:[103.82,1.35]},{c:'HKG',ll:[114.17,22.32]}];
+  const tipH=c=>'<b>'+flag(c)+' '+esc(c.n)+'</b><div class="r"><span>Posição</span><span>'+c.r+'º</span></div><div class="r"><span>PIB nominal ('+c.ly+')</span><span>'+bi(c.lg)+'</span></div><div class="r"><span>PIB per capita</span><span>'+usd(c.lpc)+'</span></div><div class="sm mut">Clique para ver o perfil</div>';
+  const draw=()=>{const Wd=box.clientWidth,H=box.clientHeight;s.selectAll('*').remove();
+    const pr=d3.geoNaturalEarth1().fitExtent([[4,4],[Wd-4,H-4]],{type:'Sphere'});const pa=d3.geoPath(pr);
+    s.append('path').attr('d',pa({type:'Sphere'})).style('fill','var(--bg)').attr('stroke','var(--line)');
+    s.append('g').selectAll('path').data(feats.filter(f=>f.id!=='010')).join('path').attr('d',pa).attr('stroke','var(--card)').attr('stroke-width',.5)
+      .attr('fill',f=>byId[f.id]?col(byId[f.id].lg):'var(--nul)').style('cursor',f=>byId[f.id]?'pointer':'default')
+      .on('mousemove',(e,f)=>{const c=byId[f.id];if(c){showTip(e,tipH(c));d3.select(e.currentTarget).attr('stroke','var(--gold)').attr('stroke-width',2).raise()}})
+      .on('mouseleave',e=>{hideTip();d3.select(e.currentTarget).attr('stroke','var(--card)').attr('stroke-width',.5)})
+      .on('click',(e,f)=>{const c=byId[f.id];if(c)location.hash='pais-'+c.c.toLowerCase()});
+    s.append('g').selectAll('circle').data(extra).join('circle').attr('cx',d=>pr(d.ll)[0]).attr('cy',d=>pr(d.ll)[1]).attr('r',Wd<520?4:6).attr('fill',d=>col(C[d.c].lg)).attr('stroke','var(--card)').attr('stroke-width',1.5).style('cursor','pointer')
+      .on('mousemove',(e,d)=>showTip(e,tipH(C[d.c]))).on('mouseleave',hideTip).on('click',(e,d)=>location.hash='pais-'+d.c.toLowerCase());
+  };
+  const ro=new ResizeObserver(draw);ro.observe(box);
+}
+
+/* ---------- gráfico de linhas genérico ---------- */
+function lineChart(box,opt){
+  // opt: series [{name,color,vals,dash}], years, log, fmt, animate
+  const s=d3.select(box).select('svg');let anim=opt.animate;
+  const draw=()=>{const Wd=box.clientWidth,H=box.clientHeight,sm=Wd<520;if(!Wd||!H)return;s.selectAll('*').remove();
+    const ser=opt.series().filter(x=>x.vals.some(v=>v!=null));const yrs=opt.years;if(!ser.length)return;
+    const lab=opt.endLabels&&!sm;const m={t:14,r:lab?118:16,b:30,l:sm?44:62};
+    const x=d3.scaleLinear([yrs[0],yrs.at(-1)],[m.l,Wd-m.r]);
+    const all=ser.flatMap(x=>x.vals.filter(v=>v!=null&&v>0));
+    const y=(opt.log()?d3.scaleLog().domain([d3.min(all)*.85,d3.max(all)*1.1]):d3.scaleLinear().domain([0,d3.max(all)*1.05])).range([H-m.b,m.t]).nice();
+    const ty=opt.log()?y.ticks(sm?4:6).filter((t,i,a)=>a.length<9||String(t)[0]==='1'||String(t)[0]==='3'):y.ticks(sm?4:6);
+    const g=s.append('g');
+    g.selectAll('.gy').data(ty).join('line').attr('x1',m.l).attr('x2',Wd-m.r).attr('y1',y).attr('y2',y).attr('stroke','var(--line)');
+    g.selectAll('.ty').data(ty).join('text').attr('x',m.l-8).attr('y',d=>y(d)+4).attr('text-anchor','end').attr('font-size',12).attr('fill','var(--mut)').text(d=>opt.tick(d));
+    const tx=x.ticks(sm?4:8).map(Math.round);
+    g.selectAll('.tx').data(tx).join('text').attr('x',x).attr('y',H-m.b+19).attr('text-anchor','middle').attr('font-size',12).attr('fill','var(--mut)').text(d=>d);
+    g.append('line').attr('x1',m.l).attr('x2',Wd-m.r).attr('y1',H-m.b).attr('y2',H-m.b).attr('stroke','var(--mut)');
+    const id='c'+Math.random().toString(36).slice(2,8);
+    const cp=s.append('clipPath').attr('id',id).append('rect').attr('x',0).attr('y',0).attr('height',H).attr('width',anim?m.l:Wd);
+    const lg=s.append('g').attr('clip-path','url(#'+id+')');
+    const ln=d3.line().defined(v=>v!=null&&v>0).x((v,i)=>x(yrs[i])).y(v=>y(v));
+    ser.forEach(sr=>lg.append('path').attr('d',ln(sr.vals)).attr('fill','none').attr('stroke',sr.color).attr('stroke-width',sr.w||2.2).attr('stroke-dasharray',sr.dash||null).attr('stroke-linejoin','round'));
+    if(lab){const ends=ser.map(sr=>{let i=sr.vals.length-1;while(sr.vals[i]==null)i--;return{sr,y:y(sr.vals[i])}}).sort((a,b)=>a.y-b.y);
+      for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+      const lb=lg.append('g');ends.forEach(e=>lb.append('text').attr('x',Wd-m.r+6).attr('y',e.y+4).attr('font-size',12.5).attr('fill',e.sr.color==='#14274E'?'var(--ink)':e.sr.color).attr('font-weight',600).text(e.sr.short||e.sr.name))}
+    if(anim){const yl=s.append('text').attr('x',m.l+12).attr('y',m.t+34).attr('font-size',sm?28:40).attr('font-family','Cambria,Georgia,serif').attr('fill','var(--gold)').attr('opacity',.9);
+      cp.transition().duration(5200).ease(d3.easeLinear).attr('width',Wd).tween('yr',()=>t=>yl.text(Math.round(x.invert(Math.min(Wd-m.r,m.l+t*(Wd-m.l)))))).on('end',()=>yl.transition().duration(600).attr('opacity',0));anim=false}
+    const rule=s.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--mut)').attr('stroke-dasharray','3 3').style('opacity',0);
+    const dots=s.append('g');
+    s.append('rect').attr('x',m.l).attr('y',m.t).attr('width',Math.max(0,Wd-m.l-m.r)).attr('height',H-m.t-m.b).attr('fill','transparent')
+      .on('mousemove',e=>{const [px]=d3.pointer(e);const yr=Math.round(x.invert(px));const i=yr-yrs[0];if(i<0||i>=yrs.length)return;
+        rule.attr('x1',x(yr)).attr('x2',x(yr)).style('opacity',1);
+        const rows=ser.map(sr=>({sr,v:sr.vals[i]})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v);
+        dots.selectAll('circle').data(rows).join('circle').attr('cx',x(yr)).attr('cy',r=>y(r.v)).attr('r',3.5).attr('fill',r=>r.sr.color).attr('stroke','var(--card)');
+        showTip(e,'<b>'+yr+'</b>'+rows.map(r=>'<div class="r"><span><span style="color:'+r.sr.color+'">●</span> '+esc(r.sr.name)+'</span><span>'+opt.fmt(r.v)+'</span></div>').join('')+(opt.note?'<div class="sm mut">'+opt.note+'</div>':''))})
+      .on('mouseleave',()=>{hideTip();rule.style('opacity',0);dots.selectAll('*').remove()});
+  };
+  const ro=new ResizeObserver(()=>draw());ro.observe(box);
+  return{draw,replay:()=>{anim=true;draw()},ro};
+}
+
+let T10;
+function top10(){let log=false;const top=ORDER.slice(0,10);
+  T10=lineChart($('#top10'),{years:D.years,log:()=>log,animate:true,endLabels:true,fmt:bi,tick:v=>v>=1000?nf(v/1000)+' tri':nf(v),
+    series:()=>top.map((c,i)=>({name:c.n,short:c.n.replace('Estados Unidos','EUA').replace('Reino Unido','R. Unido'),color:PAL[i],vals:c.g}))});
+  $('#replay').onclick=()=>T10.replay();
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{log=b.dataset.sc==='log';document.querySelectorAll('[data-sc]').forEach(x=>x.setAttribute('aria-pressed',x===b));T10.draw()});
+}
+
+
+function q3Bars(){
+  const L=ORDER.filter(c=>c.q).sort((a,b)=>b.q.v-a.q.v);
+  const mn=Math.min(0,d3.min(L,c=>c.q.v)),mx=d3.max(L,c=>c.q.v),sc=v=>(v-mn)/(mx-mn)*100,z=sc(0);
+  const pos=L.filter(c=>c.q.v>0).length,top=L[0],bot=L.at(-1);
+  $('#q3kpis').innerHTML=[[pct(AVG.q3),'média simples do crescimento real das 50'],[pos+' de '+L.length,'economias crescendo na comparação anual'],[esc(top.n),'maior alta: '+pct(top.q.v)],[esc(bot.n),'maior queda: '+pct(bot.q.v)]].map(([v,l])=>'<div class="kpi"><div class="v" style="font-size:clamp(22px,2.6vw,30px)">'+v+'</div><div class="l">'+l+'</div></div>').join('');
+  $('#q3bars').innerHTML=L.map(c=>{const v=c.q.v,a=sc(Math.min(0,v)),w=Math.abs(sc(v)-z);return '<a class="qb" href="#pais-'+c.c.toLowerCase()+'" title="'+esc(c.q.s)+'"><span class="nm">'+flag(c)+' '+esc(c.n)+'</span><span class="tr"><i style="left:'+a+'%;width:'+w+'%;background:'+(v<0?'var(--dn)':(c.c==='BRA'?'var(--gold)':'var(--navy)'))+';opacity:'+(v<0?.85:1)+'"></i><b style="left:'+z+'%"></b></span><span class="vl '+(v<0?'neg':'')+'">'+pct(v)+(c.q.p!=='3T26'?'<sup> '+qlab(c.q.p)+'</sup>':'')+'</span></a>'}).join('');
+}
+/* ---------- ranking ---------- */
+let sortK='r',sortD=1;
+function rankTable(){
+  const tb=$('#rank tbody');
+  const render=()=>{const q=$('#q').value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+    const rows=ORDER.filter(c=>c.n.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(q));
+    const key={r:c=>c.r,n:c=>c.n,g:c=>c.lg,pc:c=>c.lpc,gr:c=>c.gr,sh:c=>c.sh,q:c=>c.q?c.q.v:-99}[sortK];
+    rows.sort((a,b)=>{const A=key(a),B=key(b);return(typeof A==='string'?A.localeCompare(B,'pt'):A-B)*sortD});
+    tb.innerHTML=rows.map(c=>'<tr><td>'+c.r+'º</td><td><a href="#pais-'+c.c.toLowerCase()+'">'+flag(c)+esc(c.n)+(c.ly<2025?' <span class="mut sm">('+c.ly+')</span>':'')+'</a></td><td>'+nf(c.lg,c.lg<1000?1:0)+'</td><td>'+nf(c.lpc)+'</td><td class="'+(c.gr>=0?'pos':'neg')+'">'+pct(c.gr)+'</td><td>'+nf(c.sh,2)+'%</td><td class="'+(c.q&&c.q.v<0?'neg':'pos')+'">'+(c.q?pct(c.q.v)+(c.q.p!=='3T26'?' <sup class="mut">'+esc(qlab(c.q.p))+'</sup>':''):'—')+'</td></tr>').join('');
+    $('#qn').textContent=rows.length+' de 50 economias';
+    document.querySelectorAll('#rank thead button').forEach(b=>{b.textContent=b.textContent.replace(/ [▲▼]$/,'')+(b.dataset.k===sortK?(sortD>0?' ▲':' ▼'):'');b.closest('th').setAttribute('aria-sort',b.dataset.k===sortK?(sortD>0?'ascending':'descending'):'none')})};
+  document.querySelectorAll('#rank thead button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sortK===k)sortD*=-1;else{sortK=k;sortD=(k==='r'||k==='n')?1:-1}render()});
+  
+  $('#q').oninput=render;render();
+}
+function grid(){const render=()=>{const q=$('#q2').value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+  $('#grid50').innerHTML=ORDER.filter(c=>c.n.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(q)).map(c=>'<a href="#pais-'+c.c.toLowerCase()+'">'+flag(c)+'<span>'+esc(c.n)+'</span><span class="k">'+c.r+'º · '+bi(c.lg)+'</span></a>').join('')||'<p class="mut">Nenhum país encontrado.</p>'};
+  $('#q2').oninput=render;render()}
+
+/* ---------- página do país ---------- */
+let CH=[];
+function country(code){
+  CH.forEach(c=>c.ro.disconnect());CH=[];
+  const c=C[code],n=N[code]||{},sp=x=>(x||'').split('|');
+  let cmp=[];let logG=false,logP=false,avgP=true;
+  const prev=ORDER[c.r-2],next=ORDER[c.r];
+  const peak=d3.maxIndex(c.g),peakpc=d3.maxIndex(c.pc);
+  const decRows=D.decs.map(([a,b],j)=>{const v=c.dec[j],m=AVG.dec[j];return{lab:a+'–'+(b===2018?'2018':String(b-1).slice(2)),v,m}});
+  const mx=d3.max(decRows.flatMap(r=>[Math.abs(r.v||0),Math.abs(r.m||0)]))||1;
+  const above=decRows.filter(r=>r.v!=null&&r.v>r.m).length,tot=decRows.filter(r=>r.v!=null).length;
+  const best=decRows.filter(r=>r.v!=null).sort((a,b)=>b.v-a.v)[0],worst=decRows.filter(r=>r.v!=null).sort((a,b)=>a.v-b.v)[0];
+  const rgy=c.rg.map((v,i)=>i&&v&&c.rg[i-1]?{y:D.myears[i],g:(v/c.rg[i-1]-1)*100}:null).filter(Boolean);
+  const bY=d3.greatest(rgy,d=>d.g),wY=d3.least(rgy,d=>d.g);
+  const auto='Entre '+c.rfy+' e 2018, o PIB real cresceu em média <b>'+pct(c.rcagr)+' ao ano</b>'+(c.rfy===1950?', contra '+pct(AVG.rcagr)+' da média das 50 maiores economias':'')+'; o PIB real per capita avançou '+pct(c.rpcg)+' ao ano'+(c.rfy===1950?' (média das 50: '+pct(AVG.rpcg)+')':'')+'. O país superou a média das 50 em <b>'+above+' de '+tot+'</b> décadas. A década mais dinâmica foi '+best.lab+' ('+pct(best.v)+' ao ano) e a mais fraca, '+worst.lab+' ('+pct(worst.v)+'). O melhor ano da série real foi '+bY.y+' ('+pct(bY.g)+') e o pior, '+wY.y+' ('+pct(wY.g)+'). Em dólares correntes, o PIB passou de '+bi(c.g[c.f])+' em '+D.years[c.f]+' para '+bi(c.lg)+' em '+c.ly+(c.f===0?' (taxa nominal média de '+pct(c.cagr)+' ao ano, contra '+pct(AVG.cagr6025)+' da média das 50)':'')+(peak!==c.li?'; o pico nominal ocorreu em '+D.years[peak]+' ('+bi(c.g[peak])+'), sinal de perdas cambiais ou crises posteriores':'')+'.';
+  const per=(arr,cls)=>'<ul class="per '+cls+'">'+(arr||[]).map(x=>{const[p,t]=sp(x);return'<li><b>'+esc(p)+'</b>'+esc(t)+'</li>'}).join('')+'</ul>';
+  $('#v-pais').innerHTML=
+  '<div class="band ctop"><div class="wrap"><div class="crumb"><a href="#analises">Análises Detalhadas</a> › '+esc(c.n)+'</div>'+
+  '<h1><img src="flags/'+esc(c.i2)+'.svg" alt="">'+esc(c.n)+' — Perfil Econômico</h1>'+
+  '<div class="kpis">'+[[c.r+'º','posição no ranking ('+c.ly+')'],[bi(c.lg),'PIB nominal em '+c.ly],[usd(c.lpc),'PIB per capita em '+c.ly],[pct(c.gr),'variação do PIB em US$ no ano'],...(c.q?[[pct(c.q.v),'PIB real, '+qlong(c.q.p)+' sobre um ano antes']]:[]),[nf(c.sh,2)+'%','participação no PIB mundial']].map(([v,l])=>'<div class="kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>').join('')+'</div></div></div>'+
+  '<div class="band"><div class="wrap"><div class="two"><div>'+
+  '<h2>Informações gerais</h2><p>'+esc(n.o||'')+'</p>'+
+  '<div class="panel"><h3>Gráfico 1 · Evolução do PIB nominal ('+D.years[c.f]+'–'+c.ly+')</h3><p class="sm mut">US$ correntes. Passe o mouse para ver o valor exato; adicione países para comparar.</p>'+
+  '<div class="chartbar"><select id="addc" aria-label="Adicionar país para comparação"><option value="">+ Comparar com…</option>'+ORDER.filter(o=>o!==c).map(o=>'<option value="'+o.c+'">'+esc(o.n)+'</option>').join('')+'</select><span class="sp"></span><button class="btn" id="lgG" aria-pressed="false">Escala log</button></div>'+
+  '<div class="chips" id="chips"></div><div class="fig" id="chG"><svg role="img" aria-label="PIB nominal"></svg></div></div>'+
+  '<div class="panel"><h3>Gráfico 2 · Evolução do PIB per capita ('+D.years[c.f]+'–'+c.ly+')</h3><p class="sm mut">US$ correntes por habitante. A comparação acompanha a seleção do gráfico 1.</p>'+
+  '<div class="chartbar"><button class="btn" id="avP" aria-pressed="true">Média das 50 economias</button><span class="sp"></span><button class="btn" id="lgP" aria-pressed="false">Escala log</button></div>'+
+  '<div class="fig" id="chP"><svg role="img" aria-label="PIB per capita"></svg></div></div>'+
+  '<div class="panel"><h3>Gráfico 3 · PIB real per capita desde 1950</h3><p class="sm mut">Maddison Project, US$ internacionais de 2011 (PPC), escala logarítmica. Permite comparar o padrão de vida real ao longo de quase sete décadas.</p>'+
+  '<div class="fig" id="chM" style="min-height:300px"><svg role="img" aria-label="PIB real per capita"></svg></div></div>'+
+  '</div><aside>'+
+  '<h2>Dinâmica de crescimento</h2>'+(c.q?'<div class="panel q3p"><h3>Os dados mais recentes: 2026</h3><p class="big '+(c.q.v<0?'neg':'pos')+'">'+pct(c.q.v)+'</p><p class="sm">Variação real do PIB no '+qlong(c.q.p)+' em relação ao mesmo período do ano anterior'+(c.q.n?' ('+esc(c.q.n)+')':'')+'. Média das 50 economias: '+pct(AVG.q3)+'. '+(c.q.v>AVG.q3?'O país cresce acima da média do grupo.':'O país cresce abaixo da média do grupo.')+'</p><p class="sm mut">Fonte: <a href="'+esc(c.q.u)+'" target="_blank" rel="noopener">'+esc(c.q.s)+'</a></p></div>':'')+'<div class="auto">'+auto+'</div>'+
+  '<div class="panel"><h3>Crescimento real por década</h3><p class="sm mut">Taxa média anual do PIB real; barra dourada: '+esc(c.n)+'; barra cinza: média das 50.</p><table class="dec"><thead><tr><th>Década</th><th>País</th><th>Média 50</th></tr></thead><tbody>'+
+  decRows.map(r=>'<tr><td>'+r.lab+'</td><td class="'+(r.v==null?'':r.v>=r.m?'pos':'neg')+'">'+pct(r.v)+'<span class="bar" style="width:'+(r.v==null?0:Math.abs(r.v)/mx*44)+'px;background:'+(r.v<0?'var(--dn)':'var(--gold)')+'"></span></td><td>'+pct(r.m)+'<span class="bar" style="width:'+Math.abs(r.m)/mx*44+'px;background:var(--mut);opacity:.5"></span></td></tr>').join('')+'</tbody></table></div>'+
+  '<h3>Períodos de crescimento acelerado</h3>'+per(n.a,'a')+
+  '<h3>Estagnação, recessão e crises</h3>'+per(n.r,'r')+
+  '<h3>Pontos de inflexão</h3>'+per(n.t,'t')+
+  '</aside></div>'+
+  '<h2 style="margin-top:26px">Histórias por trás dos números</h2><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">'+(n.h||[]).map(x=>{const[t,b]=sp(x);return'<div class="story"><b>'+esc(t)+'</b>'+esc(b)+'</div>'}).join('')+'</div>'+
+  '<div class="share" data-share="'+c.c+'"></div>'+
+  '<div class="pn">'+(prev?'<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#pais-'+prev.c.toLowerCase()+'">← '+prev.r+'º '+esc(prev.n)+'</a>':'<span></span>')+(next?'<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#pais-'+next.c.toLowerCase()+'">'+next.r+'º '+esc(next.n)+' →</a>':'')+'</div>'+
+  '</div></div>';
+  const ser=key=>()=>[{name:c.n,color:PAL[0],vals:c[key],w:2.8},...cmp.map((k,i)=>({name:C[k].n,color:PAL[(i+1)%PAL.length],vals:C[k][key]}))];
+  const gG=lineChart($('#chG'),{years:D.years,log:()=>logG,fmt:bi,tick:v=>v>=1000?nf(v/1000,v%1000?1:0)+' tri':nf(v),series:ser('g')});
+  const gP=lineChart($('#chP'),{years:D.years,log:()=>logP,fmt:usd,tick:v=>v>=1000?nf(v/1000)+' mil':nf(v),series:()=>[...ser('pc')(),...(avgP?[{name:'Média das 50',color:'#7d8597',vals:AVG.pc,dash:'5 4',w:1.6}]:[])]});
+  const gM=lineChart($('#chM'),{years:D.myears,log:()=>true,fmt:v=>'US$ '+nf(v)+' (PPC 2011)',tick:v=>v>=1000?nf(v/1000)+' mil':nf(v),series:()=>[...ser('mpc')(),{name:'Média das 50',color:'#7d8597',vals:AVG.mpc,dash:'5 4',w:1.6}]});
+  CH=[gG,gP,gM];
+  const chips=()=>{$('#chips').innerHTML=cmp.map((k,i)=>'<span class="chip"><i style="background:'+PAL[(i+1)%PAL.length]+'"></i>'+esc(C[k].n)+'<button aria-label="Remover '+esc(C[k].n)+'" data-rm="'+k+'">✕</button></span>').join('');CH.forEach(x=>x.draw())};
+  $('#addc').onchange=e=>{const k=e.target.value;if(k&&!cmp.includes(k)&&cmp.length<6)cmp.push(k);e.target.value='';chips()};
+  $('#chips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){cmp=cmp.filter(k=>k!==b.dataset.rm);chips()}};
+  $('#lgG').onclick=e=>{logG=!logG;e.currentTarget.setAttribute('aria-pressed',logG);gG.draw()};
+  $('#lgP').onclick=e=>{logP=!logP;e.currentTarget.setAttribute('aria-pressed',logP);gP.draw()};
+  $('#avP').onclick=e=>{avgP=!avgP;e.currentTarget.setAttribute('aria-pressed',avgP);gP.draw()};
+  document.title=c.n+' — Perfil Econômico';
+}
+}
+</script>
+</body>
+</html>
