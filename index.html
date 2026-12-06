@@ -43,7 +43,7 @@ nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inse
 </style>
 <header><div class="wrap">
 <a class="brand" href="#inicio"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#C9A227" stroke-width="1.6"/><path d="M5 18 L10 12 L14 15 L21 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A Ascensão das Nações</a>
-<nav aria-label="Seções"><a href="#inicio" data-r="inicio">Início</a><a href="#ranking" data-r="ranking">Ranking de Economias</a><a href="#analises" data-r="analises">Análises Detalhadas</a><a href="#fecundidade" data-r="fecundidade">Fecundidade</a><a href="#sobre" data-r="sobre">Sobre os Dados</a></nav>
+<nav aria-label="Seções"><a href="#inicio" data-r="inicio">Início</a><a href="#ranking" data-r="ranking">Ranking de Economias</a><a href="#analises" data-r="analises">Análises Detalhadas</a><a href="#fecundidade" data-r="fecundidade">Fecundidade</a><a href="#divida" data-r="divida">Dívida Pública</a><a href="#sobre" data-r="sobre">Sobre os Dados</a></nav>
 </div></header>
 
 <main id="app">
@@ -108,6 +108,7 @@ nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inse
 <a href="#ranking"><b>Ranking de Economias</b><span class="mut">As 50 maiores, ordenáveis por PIB, renda per capita e crescimento.</span></a>
 <a href="#analises"><b>Análises Detalhadas</b><span class="mut">Um perfil por país: gráficos comparáveis, ciclos e histórias.</span></a>
 <a href="#fecundidade"><b>Fecundidade</b><span class="mut">Meio século de queda da taxa de fecundidade nas 50 maiores economias.</span></a>
+<a href="#divida"><b>Dívida Pública</b><span class="mut">Dívida bruta do governo geral em % do PIB, 2000–2030, com projeções do FMI.</span></a>
 <a href="#sobre"><b>Sobre os Dados</b><span class="mut">Fontes, metodologia e as limitações da série desde 1950.</span></a>
 </div>
 </div></div>
@@ -236,6 +237,43 @@ input[type=search]{width:min(320px,100%)}
 .about h3{margin-top:22px}.about ul{padding-left:20px}.about li{margin-bottom:6px}
 .formula{font-family:Cambria,Georgia,serif;font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 14px}
 </style>
+<section id="v-divida" class="view" hidden>
+<div class="band fhero"><div class="wrap">
+<h2 style="font-size:clamp(28px,3.6vw,42px)">Duas ondas de endividamento: a dívida pública das 50 maiores economias, 2000–2030</h2>
+<p class="lede">Dívida bruta do governo geral (governo central, estados, municípios e previdência), em % do PIB, segundo o FMI. A crise financeira de 2008 e a pandemia de 2020 elevaram a dívida da economia mediana do grupo de 38% para 60% do PIB, e as projeções do FMI não indicam recuo até 2030.</p>
+<div class="kpis" id="dKpis"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Trajetórias, 2000–2030</h2>
+<p class="mut">% do PIB. Linha marinho grossa: mediana das 50. Trechos tracejados depois de 2024: estimativas e projeções do FMI. Tracejado vermelho: 100% do PIB. Adicione ou remova países para comparar.</p>
+<div class="chartbar"><select id="dadd" aria-label="Adicionar país"><option value="">+ Adicionar país…</option></select><span class="sp"></span><button class="btn" id="dproj" aria-pressed="true">Projeções até 2030</button></div>
+<div class="chips" id="dchips"></div>
+<div class="fig" id="dLine" style="min-height:420px"><svg role="img" aria-label="Dívida pública em % do PIB ao longo do tempo"></svg></div>
+</div></div>
+<div class="band q3band"><div class="wrap">
+<h2>Antes da crise de 2008 e hoje, país por país</h2>
+<p class="mut">Cada linha liga a dívida de 2007 à de 2025. Ordenado da maior para a menor dívida atual; ao lado, a variação em pontos percentuais do PIB. Clique no país para abrir o perfil.</p>
+<div class="dbleg"><span><u style="background:var(--mut);opacity:.6"></u>2007</span><span><u style="background:var(--navy)"></u>2025</span><span><u style="background:var(--gold)"></u>Brasil, 2025</span><span><b style="display:inline-block;width:0;height:14px;border-left:1.5px dashed var(--dn)"></b>100% do PIB</span></div>
+<div class="q3grid" id="dBars"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Tabela completa</h2>
+<p class="mut">Dívida bruta em % do PIB e resultado nominal do governo geral em 2025 (superávit +, déficit −, em % do PIB). Clique nos títulos para ordenar. 2025 é estimativa e 2030 é projeção do FMI.</p>
+<div class="tools"><input type="search" id="dq" placeholder="Filtrar país…" aria-label="Filtrar país"></div>
+<div class="scroll"><table class="tbl" id="dtab"><thead><tr><th><button data-k="r">Posição no PIB</button></th><th><button data-k="n">País</button></th><th><button data-k="a">2000</button></th><th><button data-k="b">2007</button></th><th><button data-k="c">2019</button></th><th><button data-k="d">2020</button></th><th><button data-k="e">2025</button></th><th><button data-k="f">2030 (proj.)</button></th><th><button data-k="v">Var. 2007–25 (p.p.)</button></th><th><button data-k="s">Resultado 2025</button></th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:30px">O que os números mostram</h2>
+<div class="ftxt">
+<div class="story"><b>Duas ondas, nenhuma volta</b>A dívida da economia mediana subiu de 37,8% do PIB em 2007 para 49,4% em 2019 e saltou para 57,1% em 2020. Depois da pandemia não houve recuo: são 59,5% em 2025 e, pelas projeções do FMI, 61,2% em 2030. O número de países com dívida acima de 100% do PIB passou de 2 em 2007 para 9 hoje.</div>
+<div class="story"><b>Os mais endividados são ricos</b>Japão (230%), Singapura (176%), Itália (137%), EUA (125%) e França (117%) lideram. Dívida em moeda própria, investidores domésticos e bancos centrais com credibilidade sustentam esses níveis. Singapura é um caso à parte: emite títulos para aplicar a poupança previdenciária e mantém ativos maiores do que a dívida.</div>
+<div class="story"><b>EUA e China puxam a alta</b>As duas maiores economias aumentam a dívida mais rápido que o grupo: os EUA devem passar de 125% para 143% do PIB até 2030, com déficit de 7,4% do PIB em 2025; a China, de 96% para 116%, com déficit de 8,6%. Em 2007, a dívida chinesa era de 29% do PIB.</div>
+<div class="story"><b>Brasil: dívida de país rico, juros de emergente</b>A dívida bruta foi de 63% do PIB em 2007 para 91,4% em 2025, a 11ª maior do grupo e a segunda entre os emergentes, atrás só da China. O FMI projeta 98% em 2030. O déficit nominal de 8,4% do PIB, puxado pelos juros, está entre os maiores das 50. O conceito do FMI inclui os títulos do Tesouro na carteira do Banco Central e, por isso, fica acima da DBGG divulgada pelo BCB.</div>
+<div class="story"><b>Quem reduziu a dívida</b>Portugal saiu de 116% em 2019 para 91% em 2025 e deve chegar a 77% em 2030; a Irlanda caiu de 56% para 33% no mesmo período. Noruega e Emirados têm superávits sustentados pela renda do petróleo. Turquia, Rússia e Cazaquistão mantêm dívidas abaixo de 25% do PIB, em parte porque têm acesso mais caro ou restrito ao crédito externo.</div>
+<div class="story"><b>Dívida e demografia</b>Vários dos países mais endividados, como Japão e Itália, também estão entre os de menor fecundidade do grupo. Com menos pessoas em idade ativa, crescem os gastos com previdência e saúde e diminui a base que sustenta a dívida. Veja a seção <a href="#fecundidade">Fecundidade</a>.</div>
+</div>
+<div class="share" data-share="divida"></div>
+</div></div>
+</section>
+
 <section id="v-sobre" class="view" hidden>
 <div class="band"><div class="wrap">
 <h2>Sobre os dados</h2>
@@ -249,6 +287,7 @@ input[type=search]{width:min(320px,100%)}
 <li><b>PIB real per capita, 1950–2018</b>: <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/">Maddison Project Database 2020</a> (Bolt e van Zanden), em dólares internacionais de 2011 a paridade do poder de compra, na versão redistribuída pelo Our World in Data.</li>
 <li><b>Crescimento real em 2026 (até o 3º trimestre)</b>: comunicados dos institutos oficiais de estatística e bancos centrais de cada país (IBGE, BEA/OCDE, NBS, Destatis, Cabinet Office, INSEE, Rosstat, Statistics Canada, INEGI, ABS e outros), coletados em 3 de dezembro de 2026. O link para a fonte de cada número está no perfil do país.</li>
 <li><b>Taxa de fecundidade total, 1975–2024</b>: Divisão de População das Nações Unidas, World Population Prospects 2024, na compilação do Gapminder (<a href="https://github.com/open-numbers/ddf--gapminder--fasttrack">ddf--gapminder--fasttrack</a>, indicador children_per_woman_total_fertility). Os valores de 2024 são estimativas e podem diferir das estatísticas vitais mais recentes de cada país. A mediana e a média ponderada pela população (Gapminder/ONU) referem-se às 50 economias do ranking.</li>
+<li><b>Dívida pública e resultado nominal, 2000–2030</b>: FMI, World Economic Outlook de outubro de 2025 (GGXWDG_NGDP, dívida bruta do governo geral em % do PIB; GGXCNL_NGDP, resultado nominal em % do PIB), conforme a planilha completa da base publicada pelo FMI. Os valores posteriores ao último dado observado de cada país (em geral 2024) são estimativas e projeções do FMI. O conceito segue o Manual de Estatísticas de Finanças Públicas de 2014 e pode diferir das estatísticas nacionais; no Brasil, inclui os títulos do Tesouro na carteira do Banco Central e por isso supera a DBGG divulgada pelo BCB. A mediana considera apenas anos com dados para ao menos 40 das 50 economias.</li>
 <li><b>Mapa</b>: Natural Earth 1:110m, via pacote world-atlas. <b>Bandeiras</b>: pacote flag-icons.</li>
 </ul>
 <h3>Por que 1960 para o PIB nominal?</h3>
@@ -296,7 +335,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 </style>
 <footer class="band"><div class="wrap">
 <div><b style="color:#fff;font-family:Cambria,Georgia,serif;font-size:17px">A Ascensão das Nações</b><br>PIB nominal e per capita das 50 maiores economias globais.</div>
-<div>Dados: Banco Mundial (WDI, 1960–2025) · Maddison Project Database 2020 (1950–2018) · institutos nacionais de estatística (2026, até o 3º trimestre) · ONU, World Population Prospects 2024, via Gapminder (fecundidade, 1975–2024).<br>Valores em US$ correntes, salvo indicação.</div>
+<div>Dados: Banco Mundial (WDI, 1960–2025) · Maddison Project Database 2020 (1950–2018) · institutos nacionais de estatística (2026, até o 3º trimestre) · ONU, World Population Prospects 2024, via Gapminder (fecundidade, 1975–2024) · FMI, World Economic Outlook out/2025 (dívida pública).<br>Valores em US$ correntes, salvo indicação.</div>
 </div></footer>
 <div class="tip" id="tip" role="status"></div>
 
@@ -316,8 +355,8 @@ const tip=$('#tip');
 const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+hh>innerHeight-8)y=e.clientY-hh-16;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
 const hideTip=()=>tip.style.display='none';
 
-let D,N,W,Q,F,C={},ORDER=[],AVG={};
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('narr.json').then(r=>r.json()),fetch('world.json').then(r=>r.json()),fetch('q3.json').then(r=>r.json()),fetch('fert.json').then(r=>r.json())]).then(([d,n,w,q,f])=>{D=d;N=n;W=w;Q=q;F=f;prep();route();addEventListener('hashchange',route)}).catch(err=>{$('#app').insertAdjacentHTML('afterbegin','<div class="band"><div class="wrap"><p>Não foi possível carregar os dados ('+esc(err.message)+').</p></div></div>')});
+let D,N,W,Q,F,DB,C={},ORDER=[],AVG={};
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('narr.json').then(r=>r.json()),fetch('world.json').then(r=>r.json()),fetch('q3.json').then(r=>r.json()),fetch('fert.json').then(r=>r.json()),fetch('debt.json').then(r=>r.json())]).then(([d,n,w,q,f,db])=>{D=d;N=n;W=w;Q=q;F=f;DB=db;prep();route();addEventListener('hashchange',route)}).catch(err=>{$('#app').insertAdjacentHTML('afterbegin','<div class="band"><div class="wrap"><p>Não foi possível carregar os dados ('+esc(err.message)+').</p></div></div>')});
 
 function prep(){
   const Y=D.c[0].g.length;D.years=d3.range(D.y0,D.y0+Y);D.myears=d3.range(D.my0,D.my0+D.c[0].mpc.length);
@@ -342,7 +381,7 @@ function prep(){
   AVG.cagr6025=d3.mean(D.c.filter(c=>c.f===0),c=>c.cagr);
   AVG.rcagr=d3.mean(D.c.filter(c=>c.rfy===1950),c=>c.rcagr);
   AVG.rpcg=d3.mean(D.c.filter(c=>c.rfy===1950),c=>c.rpcg);
-  homeKpis();drawMap();top10();q3Bars();rankTable();grid();fertPrep();
+  homeKpis();drawMap();top10();q3Bars();rankTable();grid();fertPrep();debtPrep();
 }
 const qlab=p=>({'3T26':'3T26','2T26':'2T26','1T26':'1T26'}[p]||p);
 const qlong=p=>({'3T26':'3º trimestre de 2026','2T26':'2º trimestre de 2026','1T26':'1º trimestre de 2026'}[p]||p);
@@ -352,17 +391,17 @@ const flag=c=>'<img class="flag" src="flags/'+esc(c.i2)+'.svg" alt="" loading="l
 function route(){
   const h=(location.hash||'#inicio').slice(1);let v=h,code=null;
   if(h.startsWith('pais-')){code=h.slice(5).toUpperCase();v=C[code]?'pais':'analises'}
-  if(!['inicio','ranking','analises','fecundidade','sobre','pais'].includes(v))v='inicio';
+  if(!['inicio','ranking','analises','fecundidade','divida','sobre','pais'].includes(v))v='inicio';
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='pais'&&a.dataset.r==='analises')));
-  if(v==='pais')country(code);if(v==='fecundidade')fertShow();
+  if(v==='pais')country(code);if(v==='fecundidade')fertShow();if(v==='divida')debtShow();
   if(v!=='pais')document.title='A Ascensão das Nações';hideTip();scrollTo(0,0);
   shareAll();
 }
 
 /* ---------- compartilhamento ---------- */
 function shareAll(){document.querySelectorAll('.share').forEach(el=>{
-  const k=el.dataset.share,c=C[k];const t=c?c.n+' — Perfil Econômico | A Ascensão das Nações':k==='fecundidade'?'A fecundidade nas 50 maiores economias, 1975–2024 | A Ascensão das Nações':k==='ranking'?'Ranking das 50 maiores economias do mundo | A Ascensão das Nações':'A Ascensão das Nações: o crescimento econômico global desde 1950';
+  const k=el.dataset.share,c=C[k];const t=c?c.n+' — Perfil Econômico | A Ascensão das Nações':k==='fecundidade'?'A fecundidade nas 50 maiores economias, 1975–2024 | A Ascensão das Nações':k==='divida'?'A dívida pública das 50 maiores economias, 2000–2030 | A Ascensão das Nações':k==='ranking'?'Ranking das 50 maiores economias do mundo | A Ascensão das Nações':'A Ascensão das Nações: o crescimento econômico global desde 1950';
   const url=SITE?SITE+'#'+(c?'pais-'+c.c.toLowerCase():k):'';const u=encodeURIComponent(url),tt=encodeURIComponent(t);
   el.innerHTML='<span>Compartilhar:</span><a href="https://twitter.com/intent/tweet?text='+tt+(url?'&url='+u:'')+'" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+(u||tt)+'" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/?text='+tt+(url?'%20'+u:'')+'" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+(u||tt)+'" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy="'+esc(t+(url?' '+url:''))+'">Copiar link</button>'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar link',1600)}).catch(()=>{b.textContent='Cópia indisponível'})});
@@ -506,6 +545,54 @@ function fTable(){const tb=$('#ftab tbody');const ix=y=>y-F.y0;
   document.querySelectorAll('#ftab thead button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(fK===k)fD*=-1;else{fK=k;fD=(k==='n'||k==='r'||k==='x')?1:(k==='v'?1:1)}render()});
   $('#fq').oninput=render;render()}
 
+/* ---------- dívida pública ---------- */
+const pp=v=>v==null?'—':nf(v,1)+'%';
+let DL=null,dcmp=['BRA','USA','JPN','CHN','DEU'],dproj=true;
+const DY0=2000,DY1=2030,DLA=2024;
+function debtPrep(){
+  DB.years=d3.range(DY0,DY1+1);const ix=y=>y-DB.y0,sl=a=>a.slice(ix(DY0),ix(DY1)+1);
+  DB.medA=sl(DB.med).map((v,i)=>DY0+i<=DLA?v:null);DB.medP=sl(DB.med).map((v,i)=>DY0+i>=DLA?v:null);DB.l100=DB.years.map(()=>100);
+  for(const c of D.c){const t=DB.c[c.c];if(!t)continue;c.dv=sl(t.d);
+    const la=Math.max(t.la,DY0);c.dA=c.dv.map((v,i)=>DY0+i<=la?v:null);c.dP=c.dv.map((v,i)=>DY0+i>=la?v:null);
+    c.dla=t.la;c.dfy=t.fy;c.d07=t.d[ix(2007)];c.d25=t.d[ix(2025)];c.d30=t.d[ix(2030)];c.b25=t.b[ix(2025)];c.dvar=c.d25!=null&&c.d07!=null?c.d25-c.d07:null;c.dfull=t}
+  const L=D.c.filter(c=>c.dv),i25=ix(2025),i07=ix(2007);
+  const hi=d3.greatest(L,c=>c.d25),above=L.filter(c=>c.d25>100).length,a07=L.filter(c=>c.d07>100).length;
+  const br=C.BRA,brk=[...L].sort((a,b)=>b.d25-a.d25).indexOf(br)+1;
+  $('#dKpis').innerHTML=[[nf(DB.med[i07],1)+'% → '+nf(DB.med[i25],1)+'%','dívida da economia mediana, 2007 → 2025'],[a07+' → '+above,'economias com dívida acima de 100% do PIB'],[esc(hi.n),'maior dívida em 2025: '+pp(hi.d25)],[pp(br.d25),'Brasil em 2025: '+brk+'ª maior das 50']].map(([v,l])=>'<div class="kpi"><div class="v" style="font-size:clamp(22px,2.6vw,32px)">'+v+'</div><div class="l">'+l+'</div></div>').join('');
+  const S=[...L].sort((a,b)=>b.d25-a.d25),MX=240,sc=v=>Math.min(v,MX)/MX*100;
+  $('#dBars').innerHTML=S.map(c=>{const a=Math.min(c.d07,c.d25),b=Math.max(c.d07,c.d25);return '<a class="db" href="#pais-'+c.c.toLowerCase()+'" title="'+esc(c.n)+': '+pp(c.d07)+' (2007) → '+pp(c.d25)+' (2025)"><span class="nm">'+flag(c)+' '+esc(c.n)+'</span><span class="tr"><i style="left:'+sc(a)+'%;width:'+(sc(b)-sc(a))+'%"></i><b style="left:'+sc(100)+'%"></b><u style="left:'+sc(c.d07)+'%;background:var(--mut);opacity:.6"></u><u style="left:'+sc(c.d25)+'%;background:'+(c.c==='BRA'?'var(--gold)':'var(--navy)')+'"></u></span><span class="vl">'+nf(c.d25,0)+'% <span class="sm '+(c.dvar>0?'neg':'pos')+'">'+(c.dvar>0?'+':'')+nf(c.dvar,0)+'</span></span></a>'}).join('');
+  $('#dadd').insertAdjacentHTML('beforeend',ORDER.filter(c=>c.dv).map(c=>'<option value="'+c.c+'">'+esc(c.n)+'</option>').join(''));
+  $('#dadd').onchange=e=>{const k=e.target.value;if(k&&!dcmp.includes(k)&&dcmp.length<8)dcmp.push(k);e.target.value='';dChips()};
+  $('#dchips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){dcmp=dcmp.filter(k=>k!==b.dataset.rm);dChips()}};
+  $('#dproj').onclick=e=>{dproj=!dproj;e.currentTarget.setAttribute('aria-pressed',dproj);DL&&DL.draw()};
+  dTable();
+}
+function dChips(){$('#dchips').innerHTML=dcmp.map((k,i)=>'<span class="chip"><i style="background:'+PAL[(i+1)%PAL.length]+'"></i>'+esc(C[k].n)+'<button aria-label="Remover '+esc(C[k].n)+'" data-rm="'+k+'">✕</button></span>').join('');DL&&DL.draw()}
+// medMode 1 = mediana em destaque; 2 = mediana em cinza (perfil). force = sempre mostrar projeções
+const dSeries=(list,medMode,force)=>()=>{const pj=force||dproj,out=[],B=' ';
+  const mc=medMode===2?'#7d8597':PAL[0],mw=medMode===2?1.6:3.4;
+  out.push({name:'Mediana das 50',short:pj?B:'Mediana',color:mc,vals:DB.medA,w:mw,dash:medMode===2?'5 4':null});
+  if(pj)out.push({name:'Mediana das 50 (proj.)',short:'Mediana',color:mc,vals:DB.medP,w:Math.min(mw,2.4),dash:'5 4'});
+  list.forEach(([k,col,w])=>{const c=C[k],sh=c.n.replace('Estados Unidos','EUA').replace(' (China)','');
+    out.push({name:c.n,short:pj?B:sh,color:col,vals:c.dA,w:w||2.2});
+    if(pj)out.push({name:c.n+' (proj.)',short:sh,color:col,vals:c.dP,w:w||2.2,dash:'4 4'})});
+  out.push({name:'100% do PIB',short:B,color:'#b23a2e',vals:DB.l100,dash:'2 4',w:1.2});return out};
+function debtShow(){if(DL)return DL.draw();dChips();
+  DL=lineChart($('#dLine'),{years:DB.years,log:()=>false,endLabels:true,fmt:v=>nf(v,1)+'% do PIB',tick:v=>nf(v)+'%',note:'“proj.”: estimativas e projeções do FMI',
+    series:dSeries(dcmp.map((k,i)=>[k,PAL[(i+1)%PAL.length]]),1)})}
+let dK='e',dD=-1;
+function dTable(){const tb=$('#dtab tbody'),ix=y=>y-DB.y0;
+  const render=()=>{const q=$('#dq').value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+    const rows=ORDER.filter(c=>c.dv&&c.n.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(q));
+    const g=y=>c=>c.dfull.d[ix(y)]??-1;
+    const key={r:c=>c.r,n:c=>c.n,a:g(2000),b:g(2007),c:g(2019),d:g(2020),e:g(2025),f:g(2030),v:c=>c.dvar??-999,s:c=>c.b25??-99}[dK];
+    rows.sort((a,b)=>{const A=key(a),B=key(b);return(typeof A==='string'?A.localeCompare(B,'pt'):A-B)*dD});
+    const cell=v=>'<td'+(v>100?' class="neg"':'')+'>'+(v==null?'—':nf(v,1))+'</td>';
+    tb.innerHTML=rows.map(c=>'<tr><td>'+c.r+'º</td><td><a href="#pais-'+c.c.toLowerCase()+'">'+flag(c)+esc(c.n)+'</a></td>'+[2000,2007,2019,2020,2025,2030].map(y=>cell(c.dfull.d[ix(y)])).join('')+'<td class="'+(c.dvar>0?'neg':'pos')+'">'+(c.dvar==null?'—':(c.dvar>0?'+':'')+nf(c.dvar,1))+'</td><td class="'+(c.b25<0?'neg':'pos')+'">'+(c.b25==null?'—':(c.b25>0?'+':'')+nf(c.b25,1)+'%')+'</td></tr>').join('');
+    document.querySelectorAll('#dtab thead button').forEach(b=>{b.textContent=b.textContent.replace(/ [▲▼]$/,'')+(b.dataset.k===dK?(dD>0?' ▲':' ▼'):'');b.closest('th').setAttribute('aria-sort',b.dataset.k===dK?(dD>0?'ascending':'descending'):'none')})};
+  document.querySelectorAll('#dtab thead button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(dK===k)dD*=-1;else{dK=k;dD=(k==='n'||k==='r')?1:-1}render()});
+  $('#dq').oninput=render;render()}
+
 /* ---------- página do país ---------- */
 let CH=[];
 function country(code){
@@ -537,6 +624,7 @@ function country(code){
   '<div class="panel"><h3>Gráfico 3 · PIB real per capita desde 1950</h3><p class="sm mut">Maddison Project, US$ internacionais de 2011 (PPC), escala logarítmica. Permite comparar o padrão de vida real ao longo de quase sete décadas.</p>'+
   '<div class="fig" id="chM" style="min-height:300px"><svg role="img" aria-label="PIB real per capita"></svg></div></div>'+
   (c.tfr?'<div class="panel"><h3>Gráfico 4 · Taxa de fecundidade, 1975–2024</h3><p class="sm mut">Filhos por mulher. Em 2024: <b>'+f2(c.t24)+'</b> ('+pct(c.tv,0)+' desde 1975); '+(c.tx==null?'ainda acima do nível de reposição':c.tx===1975?'abaixo da reposição desde 1975 ou antes':'abaixo da reposição desde '+c.tx)+'. Tracejado vermelho: reposição (2,1). <a href="#fecundidade">Ver a análise completa</a>.</p><div class="fig" id="chF" style="min-height:280px"><svg role="img" aria-label="Taxa de fecundidade"></svg></div></div>':'')+
+  (c.dv?'<div class="panel"><h3>Gráfico 5 · Dívida pública bruta, 2000–2030</h3><p class="sm mut">Governo geral, % do PIB (FMI). Em 2025: <b>'+pp(c.d25)+'</b>'+(c.d07!=null?' ('+(c.dvar>0?'+':'')+nf(c.dvar,1)+' p.p. desde 2007)':'')+'; projeção para 2030: '+pp(c.d30)+'. Resultado nominal em 2025: '+(c.b25==null?'—':(c.b25>0?'+':'')+nf(c.b25,1)+'% do PIB')+'. Último dado observado: '+(c.dfy?'ano fiscal iniciado em ':'')+c.dla+'; depois disso, estimativas e projeções do FMI (tracejado). Cinza: mediana das 50. <a href="#divida">Ver a análise completa</a>.</p><div class="fig" id="chD" style="min-height:280px"><svg role="img" aria-label="Dívida pública"></svg></div></div>':'')+
   '</div><aside>'+
   '<h2>Dinâmica de crescimento</h2>'+(c.q?'<div class="panel q3p"><h3>Os dados mais recentes: 2026</h3><p class="big '+(c.q.v<0?'neg':'pos')+'">'+pct(c.q.v)+'</p><p class="sm">Variação real do PIB no '+qlong(c.q.p)+' em relação ao mesmo período do ano anterior'+(c.q.n?' ('+esc(c.q.n)+')':'')+'. Média das 50 economias: '+pct(AVG.q3)+'. '+(c.q.v>AVG.q3?'O país cresce acima da média do grupo.':'O país cresce abaixo da média do grupo.')+'</p><p class="sm mut">Fonte: <a href="'+esc(c.q.u)+'" target="_blank" rel="noopener">'+esc(c.q.s)+'</a></p></div>':'')+'<div class="auto">'+auto+'</div>'+
   '<div class="panel"><h3>Crescimento real por década</h3><p class="sm mut">Taxa média anual do PIB real; barra dourada: '+esc(c.n)+'; barra cinza: média das 50.</p><table class="dec"><thead><tr><th>Década</th><th>País</th><th>Média 50</th></tr></thead><tbody>'+
@@ -555,6 +643,7 @@ function country(code){
   const gM=lineChart($('#chM'),{years:D.myears,log:()=>true,fmt:v=>'US$ '+nf(v)+' (PPC 2011)',tick:v=>v>=1000?nf(v/1000)+' mil':nf(v),series:()=>[...ser('mpc')(),{name:'Média das 50',color:'#7d8597',vals:AVG.mpc,dash:'5 4',w:1.6}]});
   CH=[gG,gP,gM];
   if(c.tfr){const fs=()=>[...ser('tfr')(),{name:'Mediana das 50',color:'#7d8597',vals:F.med,dash:'5 4',w:1.6},{name:'Reposição',color:'#b23a2e',vals:F.rep,dash:'2 4',w:1.3}];CH.push(lineChart($('#chF'),{years:F.years,log:()=>false,fmt:v=>nf(v,2)+' filhos',tick:v=>nf(v),series:fs}))}
+  if(c.dv){const ds=()=>dSeries([[c.c,PAL[0],2.8],...cmp.filter(k=>C[k].dv).map((k,i)=>[k,PAL[(i+1)%PAL.length]])],2,true)();CH.push(lineChart($('#chD'),{years:DB.years,log:()=>false,fmt:v=>nf(v,1)+'% do PIB',tick:v=>nf(v)+'%',note:'Tracejado: estimativas e projeções do FMI',series:ds}))}
   const chips=()=>{$('#chips').innerHTML=cmp.map((k,i)=>'<span class="chip"><i style="background:'+PAL[(i+1)%PAL.length]+'"></i>'+esc(C[k].n)+'<button aria-label="Remover '+esc(C[k].n)+'" data-rm="'+k+'">✕</button></span>').join('');CH.forEach(x=>x.draw())};
   $('#addc').onchange=e=>{const k=e.target.value;if(k&&!cmp.includes(k)&&cmp.length<6)cmp.push(k);e.target.value='';chips()};
   $('#chips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){cmp=cmp.filter(k=>k!==b.dataset.rm);chips()}};
