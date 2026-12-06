@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Ascensão das Nações</title>
+<title>Painel Macroeconômico das 50 maiores Economias</title>
 <style>
 /* VOICE: atlas econômico sóbrio, de mesa de infografia de jornal — formal, preciso.
    IDEA: um atlas encadernado: mapa-múndi na capa, ranking como índice, um capítulo por país.
@@ -42,15 +42,15 @@ nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inse
 @media(max-width:600px){header{position:static}nav a{padding:8px 9px;font-size:14.5px}}
 </style>
 <header><div class="wrap">
-<a class="brand" href="#inicio"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#C9A227" stroke-width="1.6"/><path d="M5 18 L10 12 L14 15 L21 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A Ascensão das Nações</a>
-<nav aria-label="Seções"><a href="#inicio" data-r="inicio">Início</a><a href="#ranking" data-r="ranking">Ranking de Economias</a><a href="#analises" data-r="analises">Análises Detalhadas</a><a href="#fecundidade" data-r="fecundidade">Fecundidade</a><a href="#divida" data-r="divida">Dívida Pública</a><a href="#sobre" data-r="sobre">Sobre os Dados</a></nav>
+<a class="brand" href="#inicio"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#C9A227" stroke-width="1.6"/><path d="M5 18 L10 12 L14 15 L21 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Painel Macroeconômico das 50 maiores Economias</a>
+<nav aria-label="Seções"><a href="#inicio" data-r="inicio">Início</a><a href="#ranking" data-r="ranking">Ranking de Economias</a><a href="#analises" data-r="analises">Análises Detalhadas</a><a href="#fecundidade" data-r="fecundidade">Fecundidade</a><a href="#inflacao" data-r="inflacao">Inflação</a><a href="#divida" data-r="divida">Dívida Pública</a><a href="#sobre" data-r="sobre">Sobre os Dados</a></nav>
 </div></header>
 
 <main id="app">
 
 <style>
 .hero{background:linear-gradient(180deg,var(--navy) 0,var(--navy) 62%,transparent 62%);color:#fff;padding-bottom:0}
-.hero h1{max-width:20ch}.htop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}@media(max-width:860px){.htop{grid-template-columns:minmax(0,1fr)}}.hero .kpis{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .kpi .v{color:#fff}.hero .kpi .l{color:#c4cde0}.hero .lede{color:#dbe2f0;font-size:18px;max-width:68ch}
+.hero h1{max-width:22ch;margin-bottom:.2em}.byline{color:#e7d9a8;font-size:16px;margin:0 0 .9em}.byline a{color:#fff}.byline b{color:#fff}.htop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}@media(max-width:860px){.htop{grid-template-columns:minmax(0,1fr)}}.hero .kpis{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .kpi .v{color:#fff}.hero .kpi .l{color:#c4cde0}.hero .lede{color:#dbe2f0;font-size:18px;max-width:68ch}
 .mapcard{background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 18px 50px -20px rgba(10,20,45,.45);padding:16px;margin-top:22px}
 #map{min-height:clamp(260px,46vw,520px)}
 .legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);padding:6px 4px 0}
@@ -68,8 +68,8 @@ nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inse
 </style>
 <section id="v-inicio" class="view">
 <div class="band hero"><div class="wrap">
-<div class="htop"><div><h1>A Ascensão das Nações: uma análise visual do crescimento econômico global desde 1950</h1>
-<p class="lede">O PIB é a medida mais abrangente do tamanho de uma economia, e sua trajetória conta a história de industrializações, crises, reformas e reviravoltas. Esta plataforma acompanha as 50 maiores economias do mundo: o PIB nominal em dólares correntes de 1960 a 2025, o crescimento real até o 3º trimestre de 2026 e, para recuar até 1950, o PIB real per capita do Maddison Project. Passe o mouse sobre o mapa, compare trajetórias e leia o que está por trás dos números.</p></div><div class="kpis" id="homeKpis"></div></div>
+<div class="htop"><div><h1>Painel Macroeconômico das 50 maiores Economias</h1><p class="byline">Elaborado por <b>Marcelo Barros Marques</b> · <a href="https://marcelomarques221979.substack.com/" target="_blank" rel="noopener">marcelomarques221979.substack.com</a></p>
+<p class="lede">O PIB é a medida mais abrangente do tamanho de uma economia, e sua trajetória conta a história de industrializações, crises, reformas e reviravoltas. Este painel acompanha as 50 maiores economias do mundo: o PIB nominal em dólares correntes de 1960 a 2025, o crescimento real até o 3º trimestre de 2026 e, para recuar até 1950, o PIB real per capita do Maddison Project. Também reúne a inflação e a dívida pública, com projeções do FMI até 2030, e a taxa de fecundidade desde 1975. Passe o mouse sobre o mapa, compare trajetórias e leia o que está por trás dos números.</p></div><div class="kpis" id="homeKpis"></div></div>
 <div class="mapcard">
 <div class="fig" id="map"><svg role="img" aria-label="Mapa-múndi das 50 maiores economias, colorido pelo PIB nominal"></svg></div>
 <div class="legend"><span>PIB nominal mais recente:</span><span>menor</span><i></i><span>maior</span><span>· cinza: fora das 50 maiores · clique para abrir o perfil</span></div>
@@ -108,6 +108,7 @@ nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inse
 <a href="#ranking"><b>Ranking de Economias</b><span class="mut">As 50 maiores, ordenáveis por PIB, renda per capita e crescimento.</span></a>
 <a href="#analises"><b>Análises Detalhadas</b><span class="mut">Um perfil por país: gráficos comparáveis, ciclos e histórias.</span></a>
 <a href="#fecundidade"><b>Fecundidade</b><span class="mut">Meio século de queda da taxa de fecundidade nas 50 maiores economias.</span></a>
+<a href="#inflacao"><b>Inflação</b><span class="mut">Do choque de 2022 à desinflação, com projeções do FMI até 2030.</span></a>
 <a href="#divida"><b>Dívida Pública</b><span class="mut">Dívida bruta do governo geral em % do PIB, 2000–2030, com projeções do FMI.</span></a>
 <a href="#sobre"><b>Sobre os Dados</b><span class="mut">Fontes, metodologia e as limitações da série desde 1950.</span></a>
 </div>
@@ -237,6 +238,43 @@ input[type=search]{width:min(320px,100%)}
 .about h3{margin-top:22px}.about ul{padding-left:20px}.about li{margin-bottom:6px}
 .formula{font-family:Cambria,Georgia,serif;font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 14px}
 </style>
+<section id="v-inflacao" class="view" hidden>
+<div class="band fhero"><div class="wrap">
+<h2 style="font-size:clamp(28px,3.6vw,42px)">O choque e a desinflação: a inflação nas 50 maiores economias, 2000–2030</h2>
+<p class="lede">Variação média anual dos preços ao consumidor, segundo o FMI. Depois de duas décadas de inflação baixa, a reabertura pós-pandemia e a guerra na Ucrânia levaram a inflação da economia mediana do grupo a 8,1% em 2022, o maior nível desde o início dos anos 1980. Em 2025, ela já voltou para perto de 2,5%.</p>
+<div class="kpis" id="iKpis"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Trajetórias, 2000–2030</h2>
+<p class="mut">% ao ano. Linha marinho grossa: mediana das 50. Trechos tracejados depois do último dado observado: estimativas e projeções do FMI. Tracejado vermelho: 2% ao ano, referência das metas de inflação das economias avançadas. Países com inflação muito alta, como Argentina e Turquia, achatam a escala quando adicionados.</p>
+<div class="chartbar"><select id="iadd" aria-label="Adicionar país"><option value="">+ Adicionar país…</option></select><span class="sp"></span><button class="btn" id="iproj" aria-pressed="true">Projeções até 2030</button></div>
+<div class="chips" id="ichips"></div>
+<div class="fig" id="iLine" style="min-height:420px"><svg role="img" aria-label="Inflação ao longo do tempo"></svg></div>
+</div></div>
+<div class="band q3band"><div class="wrap">
+<h2>Do pico de 2022 a 2025, país por país</h2>
+<p class="mut">Cada linha liga a inflação de 2022 à de 2025. Ordenado da maior para a menor inflação em 2025; a escala vai até 30% e valores acima disso aparecem na borda, com o número exato ao lado.</p>
+<div class="dbleg"><span><u style="background:var(--mut);opacity:.6"></u>2022</span><span><u style="background:var(--navy)"></u>2025</span><span><u style="background:var(--gold)"></u>Brasil, 2025</span><span><b style="display:inline-block;width:0;height:14px;border-left:1.5px dashed var(--dn)"></b>2% ao ano</span></div>
+<div class="q3grid" id="iBars"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Tabela completa</h2>
+<p class="mut">Inflação média anual ao consumidor, em %. Clique nos títulos para ordenar. 2025 é estimativa; 2026 e 2030 são projeções do FMI (outubro de 2025).</p>
+<div class="tools"><input type="search" id="iq" placeholder="Filtrar país…" aria-label="Filtrar país"></div>
+<div class="scroll"><table class="tbl" id="itab"><thead><tr><th><button data-k="r">Posição no PIB</button></th><th><button data-k="n">País</button></th><th><button data-k="a">2000</button></th><th><button data-k="b">2010</button></th><th><button data-k="c">2019</button></th><th><button data-k="d">2022</button></th><th><button data-k="e">2024</button></th><th><button data-k="f">2025</button></th><th><button data-k="g">2026 (proj.)</button></th><th><button data-k="h">2030 (proj.)</button></th><th><button data-k="m">Média 2015–24</button></th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:30px">O que os números mostram</h2>
+<div class="ftxt">
+<div class="story"><b>O choque de 2022</b>A inflação mediana do grupo foi de 2,2% em 2019 para 8,1% em 2022. Naquele ano, 14 das 50 economias tiveram inflação acima de 10% e só 5 ficaram em até 3%. Gargalos de oferta na reabertura, estímulos fiscais da pandemia e a alta de energia e alimentos com a guerra na Ucrânia se somaram.</div>
+<div class="story"><b>A desinflação</b>Com juros altos em quase todo o grupo, a mediana caiu para 5,5% em 2023, 3,0% em 2024 e 2,6% em 2025. Hoje 29 economias estão com inflação de até 3%. O FMI projeta 2,1% em 2030, de volta ao padrão anterior à pandemia.</div>
+<div class="story"><b>Os casos crônicos</b>Irã (42%), Argentina, Turquia, Nigéria e Egito seguem com inflação acima de 20%. A Argentina saiu de 220% em 2024 para 41% em 2025, e o FMI projeta 16% em 2026. A Turquia, que chegou a 72% em 2022, está em 35%.</div>
+<div class="story"><b>O risco oposto na Ásia</b>China (0,0%), Suíça (0,1%) e Tailândia (0,2%) estão perto da deflação, sinal de demanda fraca. O Japão fez o caminho inverso: depois de décadas com preços estagnados, passou de 0,5% em 2019 para 3,3% em 2025.</div>
+<div class="story"><b>Brasil: da hiperinflação à meta</b>A inflação brasileira passou de 2.900% em 1990 e de 2.000% em 1994. Com o Plano Real caiu para 66% em 1995 e 3,2% em 1998. Entre 2015 e 2024 a média foi de 5,8% ao ano. Para 2025, o FMI estima 5,2% (média anual, não a variação de dezembro a dezembro), acima da mediana do grupo e da meta de 3%; a projeção para 2026 é de 4,0%.</div>
+<div class="story"><b>Inflação, juros e dívida</b>Países com inflação mais alta precisam de juros mais altos para contê-la, e isso encarece a dívida pública. É um dos motivos pelos quais o Brasil tem déficit nominal elevado mesmo com dívida menor que a de países ricos. Veja a seção <a href="#divida">Dívida Pública</a>.</div>
+</div>
+<div class="share" data-share="inflacao"></div>
+</div></div>
+</section>
+
 <section id="v-divida" class="view" hidden>
 <div class="band fhero"><div class="wrap">
 <h2 style="font-size:clamp(28px,3.6vw,42px)">Duas ondas de endividamento: a dívida pública das 50 maiores economias, 2000–2030</h2>
@@ -280,6 +318,8 @@ input[type=search]{width:min(320px,100%)}
 <p class="mut">Fontes, conceitos e escolhas metodológicas por trás de cada gráfico.</p>
 <div class="about">
 <div>
+<h3>Autoria</h3>
+<p>Painel elaborado por <b>Marcelo Barros Marques</b>, economista. Textos e análises publicados em <a href="https://marcelomarques221979.substack.com/" target="_blank" rel="noopener">marcelomarques221979.substack.com</a>. As opiniões são do autor.</p>
 <h3>Fontes</h3>
 <ul>
 <li><b>PIB nominal (US$ correntes), 1960–2025</b>: Banco Mundial, World Development Indicators (indicador NY.GDP.MKTP.CD), conforme a compilação aberta do projeto <a href="https://github.com/datasets/gdp">datasets/gdp</a>.</li>
@@ -287,6 +327,7 @@ input[type=search]{width:min(320px,100%)}
 <li><b>PIB real per capita, 1950–2018</b>: <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/">Maddison Project Database 2020</a> (Bolt e van Zanden), em dólares internacionais de 2011 a paridade do poder de compra, na versão redistribuída pelo Our World in Data.</li>
 <li><b>Crescimento real em 2026 (até o 3º trimestre)</b>: comunicados dos institutos oficiais de estatística e bancos centrais de cada país (IBGE, BEA/OCDE, NBS, Destatis, Cabinet Office, INSEE, Rosstat, Statistics Canada, INEGI, ABS e outros), coletados em 3 de dezembro de 2026. O link para a fonte de cada número está no perfil do país.</li>
 <li><b>Taxa de fecundidade total, 1975–2024</b>: Divisão de População das Nações Unidas, World Population Prospects 2024, na compilação do Gapminder (<a href="https://github.com/open-numbers/ddf--gapminder--fasttrack">ddf--gapminder--fasttrack</a>, indicador children_per_woman_total_fertility). Os valores de 2024 são estimativas e podem diferir das estatísticas vitais mais recentes de cada país. A mediana e a média ponderada pela população (Gapminder/ONU) referem-se às 50 economias do ranking.</li>
+<li><b>Inflação, 2000–2030</b>: FMI, World Economic Outlook de outubro de 2025 (PCPIPCH, variação média anual do índice de preços ao consumidor). Média anual, e não variação de dezembro a dezembro; por isso pode diferir dos números de fechamento do ano divulgados por cada país (no Brasil, o IPCA acumulado em 12 meses). Os anos posteriores ao último dado observado são estimativas e projeções do FMI.</li>
 <li><b>Dívida pública e resultado nominal, 2000–2030</b>: FMI, World Economic Outlook de outubro de 2025 (GGXWDG_NGDP, dívida bruta do governo geral em % do PIB; GGXCNL_NGDP, resultado nominal em % do PIB), conforme a planilha completa da base publicada pelo FMI. Os valores posteriores ao último dado observado de cada país (em geral 2024) são estimativas e projeções do FMI. O conceito segue o Manual de Estatísticas de Finanças Públicas de 2014 e pode diferir das estatísticas nacionais; no Brasil, inclui os títulos do Tesouro na carteira do Banco Central e por isso supera a DBGG divulgada pelo BCB. A mediana considera apenas anos com dados para ao menos 40 das 50 economias.</li>
 <li><b>Mapa</b>: Natural Earth 1:110m, via pacote world-atlas. <b>Bandeiras</b>: pacote flag-icons.</li>
 </ul>
@@ -334,8 +375,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .share a:hover,.share button:hover{border-color:var(--gold)}
 </style>
 <footer class="band"><div class="wrap">
-<div><b style="color:#fff;font-family:Cambria,Georgia,serif;font-size:17px">A Ascensão das Nações</b><br>PIB nominal e per capita das 50 maiores economias globais.</div>
-<div>Dados: Banco Mundial (WDI, 1960–2025) · Maddison Project Database 2020 (1950–2018) · institutos nacionais de estatística (2026, até o 3º trimestre) · ONU, World Population Prospects 2024, via Gapminder (fecundidade, 1975–2024) · FMI, World Economic Outlook out/2025 (dívida pública).<br>Valores em US$ correntes, salvo indicação.</div>
+<div><b style="color:#fff;font-family:Cambria,Georgia,serif;font-size:17px">Painel Macroeconômico das 50 maiores Economias</b><br>PIB, crescimento, inflação, dívida pública e fecundidade das 50 maiores economias.<br>Elaborado por Marcelo Barros Marques · <a href="https://marcelomarques221979.substack.com/" target="_blank" rel="noopener" style="color:#fff">marcelomarques221979.substack.com</a></div>
+<div>Dados: Banco Mundial (WDI, 1960–2025) · Maddison Project Database 2020 (1950–2018) · institutos nacionais de estatística (2026, até o 3º trimestre) · ONU, World Population Prospects 2024, via Gapminder (fecundidade, 1975–2024) · FMI, World Economic Outlook out/2025 (inflação e dívida pública).<br>Valores em US$ correntes, salvo indicação.</div>
 </div></footer>
 <div class="tip" id="tip" role="status"></div>
 
@@ -355,8 +396,8 @@ const tip=$('#tip');
 const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+hh>innerHeight-8)y=e.clientY-hh-16;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
 const hideTip=()=>tip.style.display='none';
 
-let D,N,W,Q,F,DB,C={},ORDER=[],AVG={};
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('narr.json').then(r=>r.json()),fetch('world.json').then(r=>r.json()),fetch('q3.json').then(r=>r.json()),fetch('fert.json').then(r=>r.json()),fetch('debt.json').then(r=>r.json())]).then(([d,n,w,q,f,db])=>{D=d;N=n;W=w;Q=q;F=f;DB=db;prep();route();addEventListener('hashchange',route)}).catch(err=>{$('#app').insertAdjacentHTML('afterbegin','<div class="band"><div class="wrap"><p>Não foi possível carregar os dados ('+esc(err.message)+').</p></div></div>')});
+let D,N,W,Q,F,DB,IN,C={},ORDER=[],AVG={};
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('narr.json').then(r=>r.json()),fetch('world.json').then(r=>r.json()),fetch('q3.json').then(r=>r.json()),fetch('fert.json').then(r=>r.json()),fetch('debt.json').then(r=>r.json()),fetch('infl.json').then(r=>r.json())]).then(([d,n,w,q,f,db,inf])=>{D=d;N=n;W=w;Q=q;F=f;DB=db;IN=inf;prep();route();addEventListener('hashchange',route)}).catch(err=>{$('#app').insertAdjacentHTML('afterbegin','<div class="band"><div class="wrap"><p>Não foi possível carregar os dados ('+esc(err.message)+').</p></div></div>')});
 
 function prep(){
   const Y=D.c[0].g.length;D.years=d3.range(D.y0,D.y0+Y);D.myears=d3.range(D.my0,D.my0+D.c[0].mpc.length);
@@ -381,7 +422,7 @@ function prep(){
   AVG.cagr6025=d3.mean(D.c.filter(c=>c.f===0),c=>c.cagr);
   AVG.rcagr=d3.mean(D.c.filter(c=>c.rfy===1950),c=>c.rcagr);
   AVG.rpcg=d3.mean(D.c.filter(c=>c.rfy===1950),c=>c.rpcg);
-  homeKpis();drawMap();top10();q3Bars();rankTable();grid();fertPrep();debtPrep();
+  homeKpis();drawMap();top10();q3Bars();rankTable();grid();fertPrep();debtPrep();inflPrep();
 }
 const qlab=p=>({'3T26':'3T26','2T26':'2T26','1T26':'1T26'}[p]||p);
 const qlong=p=>({'3T26':'3º trimestre de 2026','2T26':'2º trimestre de 2026','1T26':'1º trimestre de 2026'}[p]||p);
@@ -391,17 +432,17 @@ const flag=c=>'<img class="flag" src="flags/'+esc(c.i2)+'.svg" alt="" loading="l
 function route(){
   const h=(location.hash||'#inicio').slice(1);let v=h,code=null;
   if(h.startsWith('pais-')){code=h.slice(5).toUpperCase();v=C[code]?'pais':'analises'}
-  if(!['inicio','ranking','analises','fecundidade','divida','sobre','pais'].includes(v))v='inicio';
+  if(!['inicio','ranking','analises','fecundidade','inflacao','divida','sobre','pais'].includes(v))v='inicio';
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='pais'&&a.dataset.r==='analises')));
-  if(v==='pais')country(code);if(v==='fecundidade')fertShow();if(v==='divida')debtShow();
-  if(v!=='pais')document.title='A Ascensão das Nações';hideTip();scrollTo(0,0);
+  if(v==='pais')country(code);if(v==='fecundidade')fertShow();if(v==='divida')debtShow();if(v==='inflacao')inflShow();
+  if(v!=='pais')document.title='Painel Macroeconômico das 50 maiores Economias';hideTip();scrollTo(0,0);
   shareAll();
 }
 
 /* ---------- compartilhamento ---------- */
 function shareAll(){document.querySelectorAll('.share').forEach(el=>{
-  const k=el.dataset.share,c=C[k];const t=c?c.n+' — Perfil Econômico | A Ascensão das Nações':k==='fecundidade'?'A fecundidade nas 50 maiores economias, 1975–2024 | A Ascensão das Nações':k==='divida'?'A dívida pública das 50 maiores economias, 2000–2030 | A Ascensão das Nações':k==='ranking'?'Ranking das 50 maiores economias do mundo | A Ascensão das Nações':'A Ascensão das Nações: o crescimento econômico global desde 1950';
+  const k=el.dataset.share,c=C[k];const t=c?c.n+' — Perfil Econômico | Painel Macroeconômico das 50 maiores Economias':k==='fecundidade'?'A fecundidade nas 50 maiores economias, 1975–2024 | Painel Macroeconômico das 50 maiores Economias':k==='divida'?'A dívida pública das 50 maiores economias, 2000–2030 | Painel Macroeconômico das 50 maiores Economias':k==='ranking'?'Ranking das 50 maiores economias do mundo | Painel Macroeconômico das 50 maiores Economias':'Painel Macroeconômico das 50 maiores Economias';
   const url=SITE?SITE+'#'+(c?'pais-'+c.c.toLowerCase():k):'';const u=encodeURIComponent(url),tt=encodeURIComponent(t);
   el.innerHTML='<span>Compartilhar:</span><a href="https://twitter.com/intent/tweet?text='+tt+(url?'&url='+u:'')+'" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+(u||tt)+'" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/?text='+tt+(url?'%20'+u:'')+'" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+(u||tt)+'" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy="'+esc(t+(url?' '+url:''))+'">Copiar link</button>'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar link',1600)}).catch(()=>{b.textContent='Cópia indisponível'})});
@@ -440,8 +481,8 @@ function lineChart(box,opt){
     const ser=opt.series().filter(x=>x.vals.some(v=>v!=null));const yrs=opt.years;if(!ser.length)return;
     const lab=opt.endLabels&&!sm;const m={t:14,r:lab?118:16,b:30,l:sm?44:62};
     const x=d3.scaleLinear([yrs[0],yrs.at(-1)],[m.l,Wd-m.r]);
-    const all=ser.flatMap(x=>x.vals.filter(v=>v!=null&&v>0));
-    const y=(opt.log()?d3.scaleLog().domain([d3.min(all)*.85,d3.max(all)*1.1]):d3.scaleLinear().domain([0,d3.max(all)*1.05])).range([H-m.b,m.t]).nice();
+    const all=ser.flatMap(x=>x.vals.filter(v=>v!=null&&(!opt.log()||v>0)));
+    const y=(opt.log()?d3.scaleLog().domain([d3.min(all)*.85,d3.max(all)*1.1]):d3.scaleLinear().domain([Math.min(0,d3.min(all)*1.1),d3.max(all)*1.05])).range([H-m.b,m.t]).nice();
     const ty=opt.log()?y.ticks(sm?4:6).filter((t,i,a)=>a.length<9||String(t)[0]==='1'||String(t)[0]==='3'):y.ticks(sm?4:6);
     const g=s.append('g');
     g.selectAll('.gy').data(ty).join('line').attr('x1',m.l).attr('x2',Wd-m.r).attr('y1',y).attr('y2',y).attr('stroke','var(--line)');
@@ -452,10 +493,11 @@ function lineChart(box,opt){
     const id='c'+Math.random().toString(36).slice(2,8);
     const cp=s.append('clipPath').attr('id',id).append('rect').attr('x',0).attr('y',0).attr('height',H).attr('width',anim?m.l:Wd);
     const lg=s.append('g').attr('clip-path','url(#'+id+')');
-    const ln=d3.line().defined(v=>v!=null&&v>0).x((v,i)=>x(yrs[i])).y(v=>y(v));
+    const ln=d3.line().defined(v=>v!=null&&(!opt.log()||v>0)).x((v,i)=>x(yrs[i])).y(v=>y(v));
     ser.forEach(sr=>lg.append('path').attr('d',ln(sr.vals)).attr('fill','none').attr('stroke',sr.color).attr('stroke-width',sr.w||2.2).attr('stroke-dasharray',sr.dash||null).attr('stroke-linejoin','round'));
-    if(lab){const ends=ser.map(sr=>{let i=sr.vals.length-1;while(sr.vals[i]==null)i--;return{sr,y:y(sr.vals[i])}}).sort((a,b)=>a.y-b.y);
+    if(lab){const ends=ser.filter(sr=>(sr.short||sr.name).trim()).map(sr=>{let i=sr.vals.length-1;while(sr.vals[i]==null)i--;return{sr,y:y(sr.vals[i])}}).sort((a,b)=>a.y-b.y);
       for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+      const lim=H-m.b-4;if(ends.length&&ends.at(-1).y>lim){ends.at(-1).y=lim;for(let i=ends.length-2;i>=0;i--)if(ends[i+1].y-ends[i].y<14)ends[i].y=ends[i+1].y-14}
       const lb=lg.append('g');ends.forEach(e=>lb.append('text').attr('x',Wd-m.r+6).attr('y',e.y+4).attr('font-size',12.5).attr('fill',e.sr.color==='#14274E'?'var(--ink)':e.sr.color).attr('font-weight',600).text(e.sr.short||e.sr.name))}
     if(anim){const yl=s.append('text').attr('x',m.l+12).attr('y',m.t+34).attr('font-size',sm?28:40).attr('font-family','Cambria,Georgia,serif').attr('fill','var(--gold)').attr('opacity',.9);
       cp.transition().duration(5200).ease(d3.easeLinear).attr('width',Wd).tween('yr',()=>t=>yl.text(Math.round(x.invert(Math.min(Wd-m.r,m.l+t*(Wd-m.l)))))).on('end',()=>yl.transition().duration(600).attr('opacity',0));anim=false}
@@ -545,6 +587,53 @@ function fTable(){const tb=$('#ftab tbody');const ix=y=>y-F.y0;
   document.querySelectorAll('#ftab thead button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(fK===k)fD*=-1;else{fK=k;fD=(k==='n'||k==='r'||k==='x')?1:(k==='v'?1:1)}render()});
   $('#fq').oninput=render;render()}
 
+/* ---------- inflação ---------- */
+let IL=null,icmp=['BRA','USA','DEU','CHN','JPN','IND'],iproj=true;
+const IY0=2000,IY1=2030;
+const ip=v=>v==null?'—':nf(v,1)+'%';
+function inflPrep(){
+  IN.years=d3.range(IY0,IY1+1);const ix=y=>y-IN.y0,sl=a=>a.slice(ix(IY0),ix(IY1)+1);
+  IN.medA=sl(IN.med).map((v,i)=>IY0+i<=2024?v:null);IN.medP=sl(IN.med).map((v,i)=>IY0+i>=2024?v:null);IN.l2=IN.years.map(()=>2);
+  for(const c of D.c){const t=IN.c[c.c];if(!t)continue;c.iv=sl(t.v);const la=t.la||2024;
+    c.iA=c.iv.map((v,i)=>IY0+i<=la?v:null);c.iP=c.iv.map((v,i)=>IY0+i>=la?v:null);c.ila=la;c.ifull=t;
+    c.i22=t.v[ix(2022)];c.i25=t.v[ix(2025)];c.i26=t.v[ix(2026)];c.i30=t.v[ix(2030)];
+    const w=t.v.slice(ix(2015),ix(2024)+1).filter(v=>v!=null);c.im=w.length===10?d3.mean(w):null}
+  const L=D.c.filter(c=>c.iv),i25=ix(2025),i22=ix(2022);
+  const hi=d3.greatest(L,c=>c.i25),n10=L.filter(c=>c.i25>10).length,n3=L.filter(c=>c.i25<=3).length,br=C.BRA;
+  $('#iKpis').innerHTML=[[nf(IN.med[i22],1)+'% → '+nf(IN.med[i25],1)+'%','inflação da economia mediana, 2022 → 2025'],[n3+' de '+L.length,'economias com inflação de até 3% em 2025'],[esc(hi.n),'maior inflação em 2025: '+ip(hi.i25)],[ip(br.i25),'Brasil em 2025 (estimativa do FMI)']].map(([v,l])=>'<div class="kpi"><div class="v" style="font-size:clamp(22px,2.6vw,32px)">'+v+'</div><div class="l">'+l+'</div></div>').join('');
+  const S=[...L].sort((a,b)=>b.i25-a.i25),MX=30,sc=v=>Math.max(0,Math.min(v,MX))/MX*100;
+  $('#iBars').innerHTML=S.map(c=>{const a=Math.min(sc(c.i22),sc(c.i25)),b=Math.max(sc(c.i22),sc(c.i25)),dv=c.i25-c.i22;return '<a class="db" href="#pais-'+c.c.toLowerCase()+'" title="'+esc(c.n)+': '+ip(c.i22)+' (2022) → '+ip(c.i25)+' (2025)"><span class="nm">'+flag(c)+' '+esc(c.n)+'</span><span class="tr"><i style="left:'+a+'%;width:'+(b-a)+'%"></i><b style="left:'+sc(2)+'%"></b><u style="left:'+sc(c.i22)+'%;background:var(--mut);opacity:.6"></u><u style="left:'+sc(c.i25)+'%;background:'+(c.c==='BRA'?'var(--gold)':'var(--navy)')+'"></u></span><span class="vl">'+nf(c.i25,1)+'% <span class="sm '+(dv>0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,0)+'</span></span></a>'}).join('');
+  $('#iadd').insertAdjacentHTML('beforeend',ORDER.filter(c=>c.iv).map(c=>'<option value="'+c.c+'">'+esc(c.n)+'</option>').join(''));
+  $('#iadd').onchange=e=>{const k=e.target.value;if(k&&!icmp.includes(k)&&icmp.length<8)icmp.push(k);e.target.value='';iChips()};
+  $('#ichips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){icmp=icmp.filter(k=>k!==b.dataset.rm);iChips()}};
+  $('#iproj').onclick=e=>{iproj=!iproj;e.currentTarget.setAttribute('aria-pressed',iproj);IL&&IL.draw()};
+  iTable();
+}
+function iChips(){$('#ichips').innerHTML=icmp.map((k,i)=>'<span class="chip"><i style="background:'+PAL[(i+1)%PAL.length]+'"></i>'+esc(C[k].n)+'<button aria-label="Remover '+esc(C[k].n)+'" data-rm="'+k+'">✕</button></span>').join('');IL&&IL.draw()}
+const iSeries=(list,medMode,force)=>()=>{const pj=force||iproj,out=[],B=' ';
+  const mc=medMode===2?'#7d8597':PAL[0],mw=medMode===2?1.6:3.4;
+  out.push({name:'Mediana das 50',short:pj?B:'Mediana',color:mc,vals:IN.medA,w:mw,dash:medMode===2?'5 4':null});
+  if(pj)out.push({name:'Mediana das 50 (proj.)',short:'Mediana',color:mc,vals:IN.medP,w:Math.min(mw,2.4),dash:'5 4'});
+  list.forEach(([k,col,w])=>{const c=C[k],sh=c.n.replace('Estados Unidos','EUA').replace(' (China)','');
+    out.push({name:c.n,short:pj?B:sh,color:col,vals:c.iA,w:w||2.2});
+    if(pj)out.push({name:c.n+' (proj.)',short:sh,color:col,vals:c.iP,w:w||2.2,dash:'4 4'})});
+  out.push({name:'Referência de 2%',short:B,color:'#b23a2e',vals:IN.l2,dash:'2 4',w:1.2});return out};
+function inflShow(){if(IL)return IL.draw();iChips();
+  IL=lineChart($('#iLine'),{years:IN.years,log:()=>false,endLabels:true,zero:true,fmt:v=>nf(v,1)+'% ao ano',tick:v=>nf(v)+'%',note:'“proj.”: estimativas e projeções do FMI',
+    series:iSeries(icmp.map((k,i)=>[k,PAL[(i+1)%PAL.length]]),1)})}
+let iK='f',iD=-1;
+function iTable(){const tb=$('#itab tbody'),ix=y=>y-IN.y0;
+  const render=()=>{const q=$('#iq').value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+    const rows=ORDER.filter(c=>c.iv&&c.n.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(q));
+    const g=y=>c=>c.ifull.v[ix(y)]??-99;
+    const key={r:c=>c.r,n:c=>c.n,a:g(2000),b:g(2010),c:g(2019),d:g(2022),e:g(2024),f:g(2025),g:g(2026),h:g(2030),m:c=>c.im??-99}[iK];
+    rows.sort((a,b)=>{const A=key(a),B=key(b);return(typeof A==='string'?A.localeCompare(B,'pt'):A-B)*iD});
+    const cell=v=>'<td'+(v>10?' class="neg"':v<0?' class="pos"':'')+'>'+(v==null?'—':nf(v,1))+'</td>';
+    tb.innerHTML=rows.map(c=>'<tr><td>'+c.r+'º</td><td><a href="#pais-'+c.c.toLowerCase()+'">'+flag(c)+esc(c.n)+'</a></td>'+[2000,2010,2019,2022,2024,2025,2026,2030].map(y=>cell(c.ifull.v[ix(y)])).join('')+cell(c.im)+'</tr>').join('');
+    document.querySelectorAll('#itab thead button').forEach(b=>{b.textContent=b.textContent.replace(/ [▲▼]$/,'')+(b.dataset.k===iK?(iD>0?' ▲':' ▼'):'');b.closest('th').setAttribute('aria-sort',b.dataset.k===iK?(iD>0?'ascending':'descending'):'none')})};
+  document.querySelectorAll('#itab thead button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(iK===k)iD*=-1;else{iK=k;iD=(k==='n'||k==='r')?1:-1}render()});
+  $('#iq').oninput=render;render()}
+
 /* ---------- dívida pública ---------- */
 const pp=v=>v==null?'—':nf(v,1)+'%';
 let DL=null,dcmp=['BRA','USA','JPN','CHN','DEU'],dproj=true;
@@ -625,6 +714,7 @@ function country(code){
   '<div class="fig" id="chM" style="min-height:300px"><svg role="img" aria-label="PIB real per capita"></svg></div></div>'+
   (c.tfr?'<div class="panel"><h3>Gráfico 4 · Taxa de fecundidade, 1975–2024</h3><p class="sm mut">Filhos por mulher. Em 2024: <b>'+f2(c.t24)+'</b> ('+pct(c.tv,0)+' desde 1975); '+(c.tx==null?'ainda acima do nível de reposição':c.tx===1975?'abaixo da reposição desde 1975 ou antes':'abaixo da reposição desde '+c.tx)+'. Tracejado vermelho: reposição (2,1). <a href="#fecundidade">Ver a análise completa</a>.</p><div class="fig" id="chF" style="min-height:280px"><svg role="img" aria-label="Taxa de fecundidade"></svg></div></div>':'')+
   (c.dv?'<div class="panel"><h3>Gráfico 5 · Dívida pública bruta, 2000–2030</h3><p class="sm mut">Governo geral, % do PIB (FMI). Em 2025: <b>'+pp(c.d25)+'</b>'+(c.d07!=null?' ('+(c.dvar>0?'+':'')+nf(c.dvar,1)+' p.p. desde 2007)':'')+'; projeção para 2030: '+pp(c.d30)+'. Resultado nominal em 2025: '+(c.b25==null?'—':(c.b25>0?'+':'')+nf(c.b25,1)+'% do PIB')+'. Último dado observado: '+(c.dfy?'ano fiscal iniciado em ':'')+c.dla+'; depois disso, estimativas e projeções do FMI (tracejado). Cinza: mediana das 50. <a href="#divida">Ver a análise completa</a>.</p><div class="fig" id="chD" style="min-height:280px"><svg role="img" aria-label="Dívida pública"></svg></div></div>':'')+
+  (c.iv?'<div class="panel"><h3>Gráfico 6 · Inflação ao consumidor, 2000–2030</h3><p class="sm mut">Variação média anual, % (FMI). Em 2022: '+ip(c.i22)+'; em 2025: <b>'+ip(c.i25)+'</b>; projeção para 2026: '+ip(c.i26)+'. Média de 2015 a 2024: '+ip(c.im)+'. Tracejado: estimativas e projeções do FMI. Cinza: mediana das 50; vermelho: referência de 2%. <a href="#inflacao">Ver a análise completa</a>.</p><div class="fig" id="chI" style="min-height:280px"><svg role="img" aria-label="Inflação"></svg></div></div>':'')+
   '</div><aside>'+
   '<h2>Dinâmica de crescimento</h2>'+(c.q?'<div class="panel q3p"><h3>Os dados mais recentes: 2026</h3><p class="big '+(c.q.v<0?'neg':'pos')+'">'+pct(c.q.v)+'</p><p class="sm">Variação real do PIB no '+qlong(c.q.p)+' em relação ao mesmo período do ano anterior'+(c.q.n?' ('+esc(c.q.n)+')':'')+'. Média das 50 economias: '+pct(AVG.q3)+'. '+(c.q.v>AVG.q3?'O país cresce acima da média do grupo.':'O país cresce abaixo da média do grupo.')+'</p><p class="sm mut">Fonte: <a href="'+esc(c.q.u)+'" target="_blank" rel="noopener">'+esc(c.q.s)+'</a></p></div>':'')+'<div class="auto">'+auto+'</div>'+
   '<div class="panel"><h3>Crescimento real por década</h3><p class="sm mut">Taxa média anual do PIB real; barra dourada: '+esc(c.n)+'; barra cinza: média das 50.</p><table class="dec"><thead><tr><th>Década</th><th>País</th><th>Média 50</th></tr></thead><tbody>'+
@@ -643,7 +733,8 @@ function country(code){
   const gM=lineChart($('#chM'),{years:D.myears,log:()=>true,fmt:v=>'US$ '+nf(v)+' (PPC 2011)',tick:v=>v>=1000?nf(v/1000)+' mil':nf(v),series:()=>[...ser('mpc')(),{name:'Média das 50',color:'#7d8597',vals:AVG.mpc,dash:'5 4',w:1.6}]});
   CH=[gG,gP,gM];
   if(c.tfr){const fs=()=>[...ser('tfr')(),{name:'Mediana das 50',color:'#7d8597',vals:F.med,dash:'5 4',w:1.6},{name:'Reposição',color:'#b23a2e',vals:F.rep,dash:'2 4',w:1.3}];CH.push(lineChart($('#chF'),{years:F.years,log:()=>false,fmt:v=>nf(v,2)+' filhos',tick:v=>nf(v),series:fs}))}
-  if(c.dv){const ds=()=>dSeries([[c.c,PAL[0],2.8],...cmp.filter(k=>C[k].dv).map((k,i)=>[k,PAL[(i+1)%PAL.length]])],2,true)();CH.push(lineChart($('#chD'),{years:DB.years,log:()=>false,fmt:v=>nf(v,1)+'% do PIB',tick:v=>nf(v)+'%',note:'Tracejado: estimativas e projeções do FMI',series:ds}))}
+  if(c.dv){const ds=()=>dSeries([[c.c,PAL[0],2.8],...cmp.filter(k=>C[k].dv).map((k,i)=>[k,PAL[(i+1)%PAL.length]])],2,true)();if(c.iv){const is=iSeries([[c.c,PAL[0],2.8],...cmp.filter(k=>C[k].iv).map((k,i)=>[k,PAL[(i+1)%PAL.length]])],2,true);CH.push(lineChart($('#chI'),{years:IN.years,log:()=>false,fmt:v=>nf(v,1)+'% ao ano',tick:v=>nf(v)+'%',note:'Tracejado: estimativas e projeções do FMI',series:is}))}
+  CH.push(lineChart($('#chD'),{years:DB.years,log:()=>false,fmt:v=>nf(v,1)+'% do PIB',tick:v=>nf(v)+'%',note:'Tracejado: estimativas e projeções do FMI',series:ds}))}
   const chips=()=>{$('#chips').innerHTML=cmp.map((k,i)=>'<span class="chip"><i style="background:'+PAL[(i+1)%PAL.length]+'"></i>'+esc(C[k].n)+'<button aria-label="Remover '+esc(C[k].n)+'" data-rm="'+k+'">✕</button></span>').join('');CH.forEach(x=>x.draw())};
   $('#addc').onchange=e=>{const k=e.target.value;if(k&&!cmp.includes(k)&&cmp.length<6)cmp.push(k);e.target.value='';chips()};
   $('#chips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){cmp=cmp.filter(k=>k!==b.dataset.rm);chips()}};
