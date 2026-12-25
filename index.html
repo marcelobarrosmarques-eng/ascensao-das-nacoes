@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-   <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#14274E">
@@ -47,7 +47,7 @@ nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inse
 </style>
 <header><div class="wrap">
 <a class="brand" href="#inicio"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#C9A227" stroke-width="1.6"/><path d="M5 18 L10 12 L14 15 L21 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Painel Macroeconômico das 50 maiores Economias</a>
-<nav aria-label="Seções"><a href="#inicio" data-r="inicio">Início</a><a href="#ranking" data-r="ranking">Ranking de Economias</a><a href="#analises" data-r="analises">Análises Detalhadas</a><a href="#fecundidade" data-r="fecundidade">Fecundidade</a><a href="#inflacao" data-r="inflacao">Inflação</a><a href="#divida" data-r="divida">Dívida Pública</a><a href="#sobre" data-r="sobre">Sobre os Dados</a></nav>
+<nav aria-label="Seções"><a href="#inicio" data-r="inicio">Início</a><a href="#ranking" data-r="ranking">Ranking de Economias</a><a href="#analises" data-r="analises">Análises Detalhadas</a><a href="#fecundidade" data-r="fecundidade">Fecundidade</a><a href="#inflacao" data-r="inflacao">Inflação</a><a href="#divida" data-r="divida">Dívida Pública</a><a href="#produtividade" data-r="produtividade">Produtividade</a><a href="#sobre" data-r="sobre">Sobre os Dados</a></nav>
 </div></header>
 
 <main id="app">
@@ -73,7 +73,7 @@ nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inse
 <section id="v-inicio" class="view">
 <div class="band hero"><div class="wrap">
 <div class="htop"><div><h1>Painel Macroeconômico das 50 maiores Economias</h1><p class="byline">Elaborado por <b>Marcelo Barros Marques</b> · <a href="https://marcelomarques221979.substack.com/" target="_blank" rel="noopener">marcelomarques221979.substack.com</a></p>
-<p class="lede">O PIB é a medida mais abrangente do tamanho de uma economia, e sua trajetória conta a história de industrializações, crises, reformas e reviravoltas. Este painel acompanha as 50 maiores economias do mundo: o PIB nominal em dólares correntes de 1960 a 2025, o crescimento real até o 3º trimestre de 2026 e, para recuar até 1950, o PIB real per capita do Maddison Project. Também reúne a inflação e a dívida pública, com projeções do FMI até 2030, e a taxa de fecundidade desde 1975. Passe o mouse sobre o mapa, compare trajetórias e leia o que está por trás dos números.</p></div><div class="kpis" id="homeKpis"></div></div>
+<p class="lede">O PIB é a medida mais abrangente do tamanho de uma economia, e sua trajetória conta a história de industrializações, crises, reformas e reviravoltas. Este painel acompanha as 50 maiores economias do mundo: o PIB nominal em dólares correntes de 1960 a 2025, o crescimento real até o 3º trimestre de 2026 e, para recuar até 1950, o PIB real per capita do Maddison Project. Também reúne a inflação e a dívida pública, com projeções do FMI até 2030, , a taxa de fecundidade desde 1975 e a produtividade do trabalho de 1950 a 2019. Passe o mouse sobre o mapa, compare trajetórias e leia o que está por trás dos números.</p></div><div class="kpis" id="homeKpis"></div></div>
 <div class="mapcard">
 <div class="fig" id="map"><svg role="img" aria-label="Mapa-múndi das 50 maiores economias, colorido pelo PIB nominal"></svg></div>
 <div class="legend"><span>PIB nominal mais recente:</span><span>menor</span><i></i><span>maior</span><span>· cinza: fora das 50 maiores · clique para abrir o perfil</span></div>
@@ -114,6 +114,7 @@ nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inse
 <a href="#fecundidade"><b>Fecundidade</b><span class="mut">Meio século de queda da taxa de fecundidade nas 50 maiores economias.</span></a>
 <a href="#inflacao"><b>Inflação</b><span class="mut">Do choque de 2022 à desinflação, com projeções do FMI até 2030.</span></a>
 <a href="#divida"><b>Dívida Pública</b><span class="mut">Dívida bruta do governo geral em % do PIB, 2000–2030, com projeções do FMI.</span></a>
+<a href="#produtividade"><b>Produtividade</b><span class="mut">PIB por hora e por trabalhador, PTF e capital humano, 1950–2019.</span></a>
 <a href="#sobre"><b>Sobre os Dados</b><span class="mut">Fontes, metodologia e as limitações da série desde 1950.</span></a>
 </div>
 </div></div>
@@ -316,6 +317,44 @@ input[type=search]{width:min(320px,100%)}
 </div></div>
 </section>
 
+<style>.pb{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.8em}</style>
+<section id="v-produtividade" class="view" hidden>
+<div class="band fhero"><div class="wrap">
+<h2 style="font-size:clamp(28px,3.6vw,42px)">Quanto rende uma hora de trabalho: a produtividade nas 50 maiores economias, 1950–2019</h2>
+<p class="lede">Produtividade do trabalho é quanto se produz por pessoa ocupada ou por hora trabalhada. No longo prazo, é ela que sustenta o crescimento da renda per capita e dos salários. Os dados são da Penn World Table 10.01, em dólares a paridade do poder de compra de 2017, e vão até 2019, último ano da base. O quadro geral é de desaceleração: o crescimento anual mediano do PIB por trabalhador caiu de 3,6% entre 1950 e 1973 para 1,0% entre 2007 e 2019.</p>
+<div class="kpis" id="pKpis"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Trajetórias, 1950–2019</h2>
+<p class="mut" id="pnote">PIB por hora trabalhada, US$ PPC de 2017. Sem dados de horas: Arábia Saudita, Emirados, Egito, Irã, Cazaquistão e Nigéria.</p>
+<p class="sm mut">Linha marinho grossa: mediana das 50 (calculada quando há dados para ao menos 35 países por hora ou 40 por trabalhador). Adicione ou remova países para comparar.</p>
+<div class="chartbar"><select id="padd" aria-label="Adicionar país"><option value="">+ Adicionar país…</option></select><span class="sp"></span><button class="btn" data-pm="h" aria-pressed="true">Por hora trabalhada</button><button class="btn" data-pm="w" aria-pressed="false">Por trabalhador</button></div>
+<div class="chips" id="pchips"></div>
+<div class="fig" id="pLine" style="min-height:420px"><svg role="img" aria-label="Produtividade do trabalho ao longo do tempo"></svg></div>
+</div></div>
+<div class="band q3band"><div class="wrap">
+<h2>PIB por hora trabalhada em 2019, país por país</h2>
+<p class="mut">US$ PPC de 2017 por hora. Ao lado do valor, em cinza, o nível em % do dos EUA. Tracejado vermelho: mediana das 44 economias com dados de horas. Clique no país para abrir o perfil.</p>
+<div class="q3grid" id="pBars"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Tabela completa</h2>
+<p class="mut">Valores de 2019 em US$ PPC de 2017. PTF: produtividade total dos fatores, com os EUA = 1. Capital humano: índice da PWT, baseado em anos de estudo e retornos da educação. Crescimento: taxa anual composta do PIB real por trabalhador. Clique nos títulos para ordenar.</p>
+<div class="tools"><input type="search" id="pq" placeholder="Filtrar país…" aria-label="Filtrar país"></div>
+<div class="scroll"><table class="tbl" id="ptab"><thead><tr><th><button data-k="r">Posição no PIB</button></th><th><button data-k="n">País</button></th><th><button data-k="w">PIB por trabalhador</button></th><th><button data-k="h">PIB por hora</button></th><th><button data-k="u">Por hora, % dos EUA</button></th><th><button data-k="a">Horas por ano</button></th><th><button data-k="t">PTF (EUA = 1)</button></th><th><button data-k="k">Capital humano</button></th><th><button data-k="g1">Cresc. 1990–2019</button></th><th><button data-k="g2">Cresc. 2007–19</button></th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:30px">O que os números mostram</h2>
+<div class="ftxt">
+<div class="story"><b>O fim da era de ouro</b>Entre 1950 e 1973, o PIB por trabalhador da economia mediana cresceu 3,6% ao ano, puxado pela reconstrução do pós-guerra e pela industrialização. A taxa caiu para 2,0% em 1973–95, 1,6% em 1995–2007 e 1,0% em 2007–19. Depois da crise de 2008, a produtividade da Itália recuou (−0,4% ao ano), e a de Alemanha, Reino Unido, Japão, Noruega e Áustria ficou praticamente parada.</div>
+<div class="story"><b>A convergência asiática</b>A Coreia do Sul produzia por hora 8% do que os EUA produziam em 1970; em 2019, 55%. A China cresceu 6,0% ao ano em produtividade por trabalhador entre 1990 e 2019 e foi de 5% para 19% do nível americano. Índia e Vietnã vêm logo atrás, com quase 5% ao ano. É a forma mais clara de convergência do período.</div>
+<div class="story"><b>Brasil: duas décadas perdidas e uma recuperação parcial</b>O PIB por trabalhador cresceu 4,3% ao ano de 1950 a 1973 e quase parou depois. Em 2019, uma hora de trabalho no Brasil gerava US$ 19,2, cerca de um quarto do valor americano e menos da metade da mediana das 50. Entre 2010 e 2019, o PIB por trabalhador caiu (−0,3% ao ano), e a PTF relativa aos EUA recuou de 0,61 em 1990 para 0,52.</div>
+<div class="story"><b>A armadilha latino-americana</b>México (0,2% ao ano entre 1990 e 2019), Argentina, Brasil, Colômbia e África do Sul estão entre as economias com menor ganho de produtividade do grupo. O PIB por trabalhador do México em 2019 era inferior ao de 1980. O Chile foi a exceção regional, com 2,3% ao ano, e dobrou seu nível desde 1980.</div>
+<div class="story"><b>Trabalhar mais não é produzir mais</b>Os países com maior produtividade por hora estão entre os que menos trabalham: na Dinamarca, na Noruega e na Alemanha, cada pessoa ocupada trabalha cerca de 1.400 horas por ano. Em Bangladesh são mais de 2.400; na China, na Índia e no México, mais de 2.100. Mais capital por trabalhador, tecnologia e organização explicam a diferença.</div>
+<div class="story"><b>Leia com cautela os extremos</b>A Irlanda lidera com US$ 125 por hora, mas o número é inflado pelos lucros de multinacionais registrados no país. A Noruega deve parte do seu nível ao petróleo, e a Arábia Saudita e os Emirados, sem dados de horas, têm produtividade por trabalhador em queda desde 1990. Nesses casos, o PIB mede mal a produção feita pelos trabalhadores locais.</div>
+</div>
+<div class="share" data-share="produtividade"></div>
+</div></div>
+</section>
+
 <section id="v-sobre" class="view" hidden>
 <div class="band"><div class="wrap">
 <h2>Sobre os dados</h2>
@@ -333,6 +372,7 @@ input[type=search]{width:min(320px,100%)}
 <li><b>Taxa de fecundidade total, 1975–2024</b>: Divisão de População das Nações Unidas, World Population Prospects 2024, na compilação do Gapminder (<a href="https://github.com/open-numbers/ddf--gapminder--fasttrack">ddf--gapminder--fasttrack</a>, indicador children_per_woman_total_fertility). Os valores de 2024 são estimativas e podem diferir das estatísticas vitais mais recentes de cada país. A mediana e a média ponderada pela população (Gapminder/ONU) referem-se às 50 economias do ranking.</li>
 <li><b>Inflação, 2000–2030</b>: FMI, World Economic Outlook de outubro de 2025 (PCPIPCH, variação média anual do índice de preços ao consumidor). Média anual, e não variação de dezembro a dezembro; por isso pode diferir dos números de fechamento do ano divulgados por cada país (no Brasil, o IPCA acumulado em 12 meses). Os anos posteriores ao último dado observado são estimativas e projeções do FMI.</li>
 <li><b>Dívida pública e resultado nominal, 2000–2030</b>: FMI, World Economic Outlook de outubro de 2025 (GGXWDG_NGDP, dívida bruta do governo geral em % do PIB; GGXCNL_NGDP, resultado nominal em % do PIB), conforme a planilha completa da base publicada pelo FMI. Os valores posteriores ao último dado observado de cada país (em geral 2024) são estimativas e projeções do FMI. O conceito segue o Manual de Estatísticas de Finanças Públicas de 2014 e pode diferir das estatísticas nacionais; no Brasil, inclui os títulos do Tesouro na carteira do Banco Central e por isso supera a DBGG divulgada pelo BCB. A mediana considera apenas anos com dados para ao menos 40 das 50 economias.</li>
+<li><b>Produtividade, 1950–2019</b>: <a href="https://www.rug.nl/ggdc/productivity/pwt/">Penn World Table 10.01</a> (Feenstra, Inklaar e Timmer, 2015, “The Next Generation of the Penn World Table”, <i>American Economic Review</i>), na redistribuição aberta do pacote pwt10. PIB por trabalhador = PIB real pela ótica da produção (rgdpo) ÷ pessoas ocupadas (emp); PIB por hora = rgdpo ÷ (emp × horas anuais médias, avh); crescimento = taxa anual composta de rgdpna ÷ emp; PTF = ctfp (EUA = 1); capital humano = hc. A versão 11 da PWT, com dados até 2023, ainda não foi incorporada.</li>
 <li><b>Mapa</b>: Natural Earth 1:110m, via pacote world-atlas. <b>Bandeiras</b>: pacote flag-icons.</li>
 </ul>
 <h3>Por que 1960 para o PIB nominal?</h3>
@@ -346,6 +386,7 @@ input[type=search]{width:min(320px,100%)}
 <li>Os Emirados Árabes Unidos ainda não têm o PIB de 2025 publicado; sua posição usa o dado de 2024.</li>
 <li>Os valores em dólares correntes oscilam com o câmbio: desvalorizações fortes (Turquia, Argentina, Egito, Nigéria, Irã, Japão) reduzem o PIB medido em dólares mesmo quando a produção real cresce.</li>
 <li>Revisões de base das contas nacionais (por exemplo, Nigéria em 2014) podem provocar saltos de nível.</li>
+<li>Produtividade: a série termina em 2019 e não capta a pandemia nem a recuperação posterior. Arábia Saudita, Emirados, Egito, Irã, Cazaquistão e Nigéria não têm dados de horas trabalhadas; Emirados, Vietnã, Bangladesh e Paquistão não têm PTF calculada. A PTF de alguns países (por exemplo, Egito, 1,23) reflete limitações das estimativas de capital e deve ser lida com cautela. Rússia, Tchéquia e Cazaquistão começam em 1990.</li>
 </ul>
 </div>
 <div>
@@ -379,8 +420,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .share a:hover,.share button:hover{border-color:var(--gold)}
 </style>
 <footer class="band"><div class="wrap">
-<div><b style="color:#fff;font-family:Cambria,Georgia,serif;font-size:17px">Painel Macroeconômico das 50 maiores Economias</b><br>PIB, crescimento, inflação, dívida pública e fecundidade das 50 maiores economias.<br>Elaborado por Marcelo Barros Marques · <a href="https://marcelomarques221979.substack.com/" target="_blank" rel="noopener" style="color:#fff">marcelomarques221979.substack.com</a></div>
-<div>Dados: Banco Mundial (WDI, 1960–2025) · Maddison Project Database 2020 (1950–2018) · institutos nacionais de estatística (2026, até o 3º trimestre) · ONU, World Population Prospects 2024, via Gapminder (fecundidade, 1975–2024) · FMI, World Economic Outlook out/2025 (inflação e dívida pública).<br>Valores em US$ correntes, salvo indicação.</div>
+<div><b style="color:#fff;font-family:Cambria,Georgia,serif;font-size:17px">Painel Macroeconômico das 50 maiores Economias</b><br>PIB, crescimento, inflação, dívida pública, fecundidade e produtividade das 50 maiores economias.<br>Elaborado por Marcelo Barros Marques · <a href="https://marcelomarques221979.substack.com/" target="_blank" rel="noopener" style="color:#fff">marcelomarques221979.substack.com</a></div>
+<div>Dados: Banco Mundial (WDI, 1960–2025) · Maddison Project Database 2020 (1950–2018) · institutos nacionais de estatística (2026, até o 3º trimestre) · ONU, World Population Prospects 2024, via Gapminder (fecundidade, 1975–2024) · FMI, World Economic Outlook out/2025 (inflação e dívida pública) · Penn World Table 10.01 (produtividade, 1950–2019).<br>Valores em US$ correntes, salvo indicação.</div>
 </div></footer>
 <div class="tip" id="tip" role="status"></div>
 
@@ -388,7 +429,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
 {
-const SITE='https://claude.ai/artifact/6Es2CiGHVyEtFnD8ACbePn';
+const SITE=location.href.split('#')[0];
 const PAL=['#14274E','#C9A227','#2f7d6d','#b5523b','#6a5aa8','#3f8fc9','#8a6d1f','#c0567f','#4f6b2a','#7d8597'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -400,8 +441,8 @@ const tip=$('#tip');
 const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+hh>innerHeight-8)y=e.clientY-hh-16;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
 const hideTip=()=>tip.style.display='none';
 
-let D,N,W,Q,F,DB,IN,C={},ORDER=[],AVG={};
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('narr.json').then(r=>r.json()),fetch('world.json').then(r=>r.json()),fetch('q3.json').then(r=>r.json()),fetch('fert.json').then(r=>r.json()),fetch('debt.json').then(r=>r.json()),fetch('infl.json').then(r=>r.json())]).then(([d,n,w,q,f,db,inf])=>{D=d;N=n;W=w;Q=q;F=f;DB=db;IN=inf;prep();route();addEventListener('hashchange',route)}).catch(err=>{$('#app').insertAdjacentHTML('afterbegin','<div class="band"><div class="wrap"><p>Não foi possível carregar os dados ('+esc(err.message)+').</p></div></div>')});
+let D,N,W,Q,F,DB,IN,PR,C={},ORDER=[],AVG={};
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('narr.json').then(r=>r.json()),fetch('world.json').then(r=>r.json()),fetch('q3.json').then(r=>r.json()),fetch('fert.json').then(r=>r.json()),fetch('debt.json').then(r=>r.json()),fetch('infl.json').then(r=>r.json()),fetch('prod.json').then(r=>r.json())]).then(([d,n,w,q,f,db,inf,pr])=>{D=d;N=n;W=w;Q=q;F=f;DB=db;IN=inf;PR=pr;prep();route();addEventListener('hashchange',route)}).catch(err=>{$('#app').insertAdjacentHTML('afterbegin','<div class="band"><div class="wrap"><p>Não foi possível carregar os dados ('+esc(err.message)+').</p></div></div>')});
 
 function prep(){
   const Y=D.c[0].g.length;D.years=d3.range(D.y0,D.y0+Y);D.myears=d3.range(D.my0,D.my0+D.c[0].mpc.length);
@@ -426,7 +467,7 @@ function prep(){
   AVG.cagr6025=d3.mean(D.c.filter(c=>c.f===0),c=>c.cagr);
   AVG.rcagr=d3.mean(D.c.filter(c=>c.rfy===1950),c=>c.rcagr);
   AVG.rpcg=d3.mean(D.c.filter(c=>c.rfy===1950),c=>c.rpcg);
-  homeKpis();drawMap();top10();q3Bars();rankTable();grid();fertPrep();debtPrep();inflPrep();
+  homeKpis();drawMap();top10();q3Bars();rankTable();grid();fertPrep();debtPrep();inflPrep();prodPrep();
 }
 const qlab=p=>({'3T26':'3T26','2T26':'2T26','1T26':'1T26'}[p]||p);
 const qlong=p=>({'3T26':'3º trimestre de 2026','2T26':'2º trimestre de 2026','1T26':'1º trimestre de 2026'}[p]||p);
@@ -436,17 +477,17 @@ const flag=c=>'<img class="flag" src="flags/'+esc(c.i2)+'.svg" alt="" loading="l
 function route(){
   const h=(location.hash||'#inicio').slice(1);let v=h,code=null;
   if(h.startsWith('pais-')){code=h.slice(5).toUpperCase();v=C[code]?'pais':'analises'}
-  if(!['inicio','ranking','analises','fecundidade','inflacao','divida','sobre','pais'].includes(v))v='inicio';
+  if(!['inicio','ranking','analises','fecundidade','inflacao','divida','produtividade','sobre','pais'].includes(v))v='inicio';
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='pais'&&a.dataset.r==='analises')));
-  if(v==='pais')country(code);if(v==='fecundidade')fertShow();if(v==='divida')debtShow();if(v==='inflacao')inflShow();
+  if(v==='pais')country(code);if(v==='fecundidade')fertShow();if(v==='divida')debtShow();if(v==='inflacao')inflShow();if(v==='produtividade')prodShow();
   if(v!=='pais')document.title='Painel Macroeconômico das 50 maiores Economias';hideTip();scrollTo(0,0);
   shareAll();
 }
 
 /* ---------- compartilhamento ---------- */
 function shareAll(){document.querySelectorAll('.share').forEach(el=>{
-  const k=el.dataset.share,c=C[k];const t=c?c.n+' — Perfil Econômico | Painel Macroeconômico das 50 maiores Economias':k==='fecundidade'?'A fecundidade nas 50 maiores economias, 1975–2024 | Painel Macroeconômico das 50 maiores Economias':k==='divida'?'A dívida pública das 50 maiores economias, 2000–2030 | Painel Macroeconômico das 50 maiores Economias':k==='ranking'?'Ranking das 50 maiores economias do mundo | Painel Macroeconômico das 50 maiores Economias':'Painel Macroeconômico das 50 maiores Economias';
+  const k=el.dataset.share,c=C[k];const t=c?c.n+' — Perfil Econômico | Painel Macroeconômico das 50 maiores Economias':k==='fecundidade'?'A fecundidade nas 50 maiores economias, 1975–2024 | Painel Macroeconômico das 50 maiores Economias':k==='divida'?'A dívida pública das 50 maiores economias, 2000–2030 | Painel Macroeconômico das 50 maiores Economias':k==='produtividade'?'A produtividade do trabalho nas 50 maiores economias, 1950–2019 | Painel Macroeconômico das 50 maiores Economias':k==='ranking'?'Ranking das 50 maiores economias do mundo | Painel Macroeconômico das 50 maiores Economias':'Painel Macroeconômico das 50 maiores Economias';
   const url=SITE?SITE+'#'+(c?'pais-'+c.c.toLowerCase():k):'';const u=encodeURIComponent(url),tt=encodeURIComponent(t);
   el.innerHTML='<span>Compartilhar:</span><a href="https://twitter.com/intent/tweet?text='+tt+(url?'&url='+u:'')+'" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url='+(u||tt)+'" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/?text='+tt+(url?'%20'+u:'')+'" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u='+(u||tt)+'" target="_blank" rel="noopener">Facebook</a><button type="button" data-copy="'+esc(t+(url?' '+url:''))+'">Copiar link</button>'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar link',1600)}).catch(()=>{b.textContent='Cópia indisponível'})});
@@ -686,6 +727,50 @@ function dTable(){const tb=$('#dtab tbody'),ix=y=>y-DB.y0;
   document.querySelectorAll('#dtab thead button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(dK===k)dD*=-1;else{dK=k;dD=(k==='n'||k==='r')?1:-1}render()});
   $('#dq').oninput=render;render()}
 
+/* ---------- produtividade ---------- */
+const uh=v=>v==null?'—':'US$ '+nf(v,1);
+const pmed=v=>v==null?undefined:v;
+let PL=null,pcmp=['BRA','USA','KOR','CHN','DEU'],pmode='h';
+const PPER=[['1950-1973','1950–73'],['1973-1995','1973–95'],['1995-2007','1995–2007'],['2007-2019','2007–19']];
+function prodPrep(){
+  PR.years=d3.range(PR.y0,PR.y0+PR.medw.length);const L19=PR.years.length-1,i90=1990-PR.y0;
+  for(const c of D.c){const t=PR.c[c.c];if(!t)continue;c.pr=t;c.pw19=t.w[L19];c.ph19=t.h[L19];c.phk=t.h.some(v=>v!=null)?'h':'w'}
+  const us=C.USA.pr;
+  for(const c of D.c)if(c.pr){c.phr=c.ph19!=null?c.ph19/us.h[L19]*100:null;c.pwr=c.pw19!=null?c.pw19/us.w[L19]*100:null}
+  PR.gm={};['1950-1973','1973-1995','1995-2007','2007-2019','1990-2019','2010-2019'].forEach(k=>PR.gm[k]=d3.median(D.c,c=>c.pr?pmed(c.pr.g[k]):undefined));
+  const L=D.c.filter(c=>c.ph19!=null),hi=d3.greatest(L,c=>c.ph19),br=C.BRA;
+  $('#pKpis').innerHTML=[[uh(PR.medh[i90])+' → '+uh(PR.medh[L19]),'PIB por hora trabalhada da economia mediana, 1990 → 2019 (US$ PPC de 2017)'],[nf(PR.gm['1950-1973'],1)+'% → '+nf(PR.gm['2007-2019'],1)+'%','crescimento anual mediano do PIB por trabalhador, 1950–73 → 2007–19'],[esc(hi.n),'maior PIB por hora em 2019: '+uh(hi.ph19)],[uh(br.ph19),'Brasil, PIB por hora em 2019: '+nf(br.phr,0)+'% do nível dos EUA']].map(([v,l])=>'<div class="kpi"><div class="v" style="font-size:clamp(22px,2.6vw,32px)">'+v+'</div><div class="l">'+l+'</div></div>').join('');
+  const S=[...L].sort((a,b)=>b.ph19-a.ph19),MX=d3.max(S,c=>c.ph19),sc=v=>v/MX*100,md=PR.medh[L19];
+  $('#pBars').innerHTML=S.map(c=>'<a class="qb pb" href="#pais-'+c.c.toLowerCase()+'" title="'+esc(c.n)+': '+uh(c.ph19)+' por hora ('+nf(c.phr,0)+'% dos EUA)"><span class="nm">'+flag(c)+' '+esc(c.n)+'</span><span class="tr"><i style="left:0;width:'+sc(c.ph19)+'%;background:'+(c.c==='BRA'?'var(--gold)':'var(--navy)')+'"></i><b style="left:'+sc(md)+'%;border-left:1.5px dashed var(--dn);background:none"></b></span><span class="vl">'+nf(c.ph19,1)+' <span class="sm mut">'+nf(c.phr,0)+'</span></span></a>').join('');
+  $('#padd').insertAdjacentHTML('beforeend',ORDER.filter(c=>c.pr).map(c=>'<option value="'+c.c+'">'+esc(c.n)+'</option>').join(''));
+  $('#padd').onchange=e=>{const k=e.target.value;if(k&&!pcmp.includes(k)&&pcmp.length<8)pcmp.push(k);e.target.value='';pChips()};
+  $('#pchips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){pcmp=pcmp.filter(k=>k!==b.dataset.rm);pChips()}};
+  document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{pmode=b.dataset.pm;document.querySelectorAll('[data-pm]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pnote').textContent=pmode==='h'?'PIB por hora trabalhada, US$ PPC de 2017. Sem dados de horas: Arábia Saudita, Emirados, Egito, Irã, Cazaquistão e Nigéria.':'PIB por pessoa ocupada, US$ PPC de 2017 por ano.';PL&&PL.draw()});
+  pTable();
+}
+function pChips(){$('#pchips').innerHTML=pcmp.map((k,i)=>'<span class="chip"><i style="background:'+PAL[(i+1)%PAL.length]+'"></i>'+esc(C[k].n)+'<button aria-label="Remover '+esc(C[k].n)+'" data-rm="'+k+'">✕</button></span>').join('');PL&&PL.draw()}
+const pfmt=v=>pmode==='h'?uh(v)+' por hora':'US$ '+nf(v)+' por trabalhador';
+const ptick=v=>pmode==='h'?nf(v):v>=1000?nf(v/1000)+' mil':nf(v);
+function prodShow(){if(PL)return PL.draw();pChips();
+  PL=lineChart($('#pLine'),{years:PR.years,log:()=>false,endLabels:true,fmt:pfmt,tick:ptick,note:'US$ a paridade do poder de compra de 2017',
+    series:()=>[{name:'Mediana das 50',short:'Mediana',color:PAL[0],vals:pmode==='h'?PR.medh:PR.medw,w:3.4},...pcmp.map((k,i)=>({name:C[k].n,short:C[k].n.replace('Estados Unidos','EUA').replace(' (China)',''),color:PAL[(i+1)%PAL.length],vals:C[k].pr[pmode]}))]})}
+let pK='h',pD=-1;
+function pTable(){const tb=$('#ptab tbody');
+  const render=()=>{const q=$('#pq').value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+    const rows=ORDER.filter(c=>c.pr&&c.n.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(q));
+    const key={r:c=>c.r,n:c=>c.n,w:c=>c.pw19??-1,h:c=>c.ph19??-1,u:c=>c.phr??-1,a:c=>c.pr.avh??-1,t:c=>c.pr.tfp??-1,k:c=>c.pr.hc??-1,g1:c=>c.pr.g['1990-2019']??-99,g2:c=>c.pr.g['2007-2019']??-99}[pK];
+    rows.sort((a,b)=>{const A=key(a),B=key(b);return(typeof A==='string'?A.localeCompare(B,'pt'):A-B)*pD});
+    const gc=v=>'<td class="'+(v==null?'':v<0?'neg':'pos')+'">'+(v==null?'—':pct(v))+'</td>';
+    tb.innerHTML=rows.map(c=>'<tr><td>'+c.r+'º</td><td><a href="#pais-'+c.c.toLowerCase()+'">'+flag(c)+esc(c.n)+'</a></td><td>'+(c.pw19==null?'—':nf(c.pw19))+'</td><td>'+(c.ph19==null?'—':nf(c.ph19,1))+'</td><td>'+(c.phr==null?'—':nf(c.phr,0)+'%')+'</td><td>'+(c.pr.avh==null?'—':nf(c.pr.avh))+'</td><td>'+(c.pr.tfp==null?'—':nf(c.pr.tfp,2))+'</td><td>'+(c.pr.hc==null?'—':nf(c.pr.hc,2))+'</td>'+gc(c.pr.g['1990-2019'])+gc(c.pr.g['2007-2019'])+'</tr>').join('');
+    document.querySelectorAll('#ptab thead button').forEach(b=>{b.textContent=b.textContent.replace(/ [▲▼]$/,'')+(b.dataset.k===pK?(pD>0?' ▲':' ▼'):'');b.closest('th').setAttribute('aria-sort',b.dataset.k===pK?(pD>0?'ascending':'descending'):'none')})};
+  document.querySelectorAll('#ptab thead button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(pK===k)pD*=-1;else{pK=k;pD=(k==='n'||k==='r')?1:-1}render()});
+  $('#pq').oninput=render;render()}
+function prodPanel(c){if(!c.pr)return'';const t=c.pr,h=c.phk==='h';
+  const rows=PPER.map(([k,l])=>{const v=t.g[k],m=PR.gm[k];return'<tr><td>'+l+'</td><td class="'+(v==null?'':v>=m?'pos':'neg')+'">'+pct(v)+'</td><td>'+pct(m)+'</td></tr>'}).join('');
+  return'<div class="panel"><h3>Gráfico 7 · Produtividade do trabalho, '+(h?'PIB por hora trabalhada':'PIB por trabalhador')+'</h3><p class="sm mut">US$ PPC de 2017 (Penn World Table 10.01, dados até 2019). Em 2019: <b>'+(c.pw19==null?'—':'US$ '+nf(c.pw19))+'</b> por trabalhador ('+nf(c.pwr,0)+'% do nível dos EUA)'+(c.ph19!=null?' e <b>'+uh(c.ph19)+'</b> por hora ('+nf(c.phr,0)+'% dos EUA), com '+nf(t.avh)+' horas trabalhadas por pessoa no ano':'; sem dados de horas trabalhadas')+'. Produtividade total dos fatores: '+(t.tfp==null?'não calculada':nf(t.tfp,2)+' (EUA = 1)'+(t.tfp90!=null?'; era '+nf(t.tfp90,2)+' em 1990':''))+'. Índice de capital humano: '+(t.hc==null?'—':nf(t.hc,2))+' (mediana das 50: '+nf(d3.median(D.c,x=>x.pr?pmed(x.pr.hc):undefined),2)+'). Cinza: mediana das 50. <a href="#produtividade">Ver a análise completa</a>.</p><div class="fig" id="chPr" style="min-height:280px"><svg role="img" aria-label="Produtividade do trabalho"></svg></div><table class="dec" style="margin-top:10px"><thead><tr><th>PIB real por trabalhador, % a.a.</th><th>País</th><th>Mediana</th></tr></thead><tbody>'+rows+'</tbody></table></div>'}
+function prodChart(c,cmpGet){const k=c.phk,med=k==='h'?PR.medh:PR.medw;
+  return lineChart($('#chPr'),{years:PR.years,log:()=>false,fmt:v=>k==='h'?uh(v)+' por hora':'US$ '+nf(v)+' por trabalhador',tick:v=>k==='h'?nf(v):v>=1000?nf(v/1000)+' mil':nf(v),
+    series:()=>[{name:c.n,color:PAL[0],vals:c.pr[k],w:2.8},...cmpGet().filter(x=>C[x].pr).map((x,i)=>({name:C[x].n,color:PAL[(i+1)%PAL.length],vals:C[x].pr[k]})),{name:'Mediana das 50',color:'#7d8597',vals:med,dash:'5 4',w:1.6}]})}
 /* ---------- página do país ---------- */
 let CH=[];
 function country(code){
@@ -719,6 +804,7 @@ function country(code){
   (c.tfr?'<div class="panel"><h3>Gráfico 4 · Taxa de fecundidade, 1975–2024</h3><p class="sm mut">Filhos por mulher. Em 2024: <b>'+f2(c.t24)+'</b> ('+pct(c.tv,0)+' desde 1975); '+(c.tx==null?'ainda acima do nível de reposição':c.tx===1975?'abaixo da reposição desde 1975 ou antes':'abaixo da reposição desde '+c.tx)+'. Tracejado vermelho: reposição (2,1). <a href="#fecundidade">Ver a análise completa</a>.</p><div class="fig" id="chF" style="min-height:280px"><svg role="img" aria-label="Taxa de fecundidade"></svg></div></div>':'')+
   (c.dv?'<div class="panel"><h3>Gráfico 5 · Dívida pública bruta, 2000–2030</h3><p class="sm mut">Governo geral, % do PIB (FMI). Em 2025: <b>'+pp(c.d25)+'</b>'+(c.d07!=null?' ('+(c.dvar>0?'+':'')+nf(c.dvar,1)+' p.p. desde 2007)':'')+'; projeção para 2030: '+pp(c.d30)+'. Resultado nominal em 2025: '+(c.b25==null?'—':(c.b25>0?'+':'')+nf(c.b25,1)+'% do PIB')+'. Último dado observado: '+(c.dfy?'ano fiscal iniciado em ':'')+c.dla+'; depois disso, estimativas e projeções do FMI (tracejado). Cinza: mediana das 50. <a href="#divida">Ver a análise completa</a>.</p><div class="fig" id="chD" style="min-height:280px"><svg role="img" aria-label="Dívida pública"></svg></div></div>':'')+
   (c.iv?'<div class="panel"><h3>Gráfico 6 · Inflação ao consumidor, 2000–2030</h3><p class="sm mut">Variação média anual, % (FMI). Em 2022: '+ip(c.i22)+'; em 2025: <b>'+ip(c.i25)+'</b>; projeção para 2026: '+ip(c.i26)+'. Média de 2015 a 2024: '+ip(c.im)+'. Tracejado: estimativas e projeções do FMI. Cinza: mediana das 50; vermelho: referência de 2%. <a href="#inflacao">Ver a análise completa</a>.</p><div class="fig" id="chI" style="min-height:280px"><svg role="img" aria-label="Inflação"></svg></div></div>':'')+
+  prodPanel(c)+
   '</div><aside>'+
   '<h2>Dinâmica de crescimento</h2>'+(c.q?'<div class="panel q3p"><h3>Os dados mais recentes: 2026</h3><p class="big '+(c.q.v<0?'neg':'pos')+'">'+pct(c.q.v)+'</p><p class="sm">Variação real do PIB no '+qlong(c.q.p)+' em relação ao mesmo período do ano anterior'+(c.q.n?' ('+esc(c.q.n)+')':'')+'. Média das 50 economias: '+pct(AVG.q3)+'. '+(c.q.v>AVG.q3?'O país cresce acima da média do grupo.':'O país cresce abaixo da média do grupo.')+'</p><p class="sm mut">Fonte: <a href="'+esc(c.q.u)+'" target="_blank" rel="noopener">'+esc(c.q.s)+'</a></p></div>':'')+'<div class="auto">'+auto+'</div>'+
   '<div class="panel"><h3>Crescimento real por década</h3><p class="sm mut">Taxa média anual do PIB real; barra dourada: '+esc(c.n)+'; barra cinza: média das 50.</p><table class="dec"><thead><tr><th>Década</th><th>País</th><th>Média 50</th></tr></thead><tbody>'+
@@ -739,6 +825,7 @@ function country(code){
   if(c.tfr){const fs=()=>[...ser('tfr')(),{name:'Mediana das 50',color:'#7d8597',vals:F.med,dash:'5 4',w:1.6},{name:'Reposição',color:'#b23a2e',vals:F.rep,dash:'2 4',w:1.3}];CH.push(lineChart($('#chF'),{years:F.years,log:()=>false,fmt:v=>nf(v,2)+' filhos',tick:v=>nf(v),series:fs}))}
   if(c.dv){const ds=()=>dSeries([[c.c,PAL[0],2.8],...cmp.filter(k=>C[k].dv).map((k,i)=>[k,PAL[(i+1)%PAL.length]])],2,true)();if(c.iv){const is=iSeries([[c.c,PAL[0],2.8],...cmp.filter(k=>C[k].iv).map((k,i)=>[k,PAL[(i+1)%PAL.length]])],2,true);CH.push(lineChart($('#chI'),{years:IN.years,log:()=>false,fmt:v=>nf(v,1)+'% ao ano',tick:v=>nf(v)+'%',note:'Tracejado: estimativas e projeções do FMI',series:is}))}
   CH.push(lineChart($('#chD'),{years:DB.years,log:()=>false,fmt:v=>nf(v,1)+'% do PIB',tick:v=>nf(v)+'%',note:'Tracejado: estimativas e projeções do FMI',series:ds}))}
+  if(c.pr)CH.push(prodChart(c,()=>cmp));
   const chips=()=>{$('#chips').innerHTML=cmp.map((k,i)=>'<span class="chip"><i style="background:'+PAL[(i+1)%PAL.length]+'"></i>'+esc(C[k].n)+'<button aria-label="Remover '+esc(C[k].n)+'" data-rm="'+k+'">✕</button></span>').join('');CH.forEach(x=>x.draw())};
   $('#addc').onchange=e=>{const k=e.target.value;if(k&&!cmp.includes(k)&&cmp.length<6)cmp.push(k);e.target.value='';chips()};
   $('#chips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){cmp=cmp.filter(k=>k!==b.dataset.rm);chips()}};
